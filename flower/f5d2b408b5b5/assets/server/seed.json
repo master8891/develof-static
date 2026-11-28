@@ -51,7 +51,7 @@
      "required": false,
      "choices": [
       {
-       "label": "추가 안함",
+       "label": "추가 안 함",
        "add": 0
       },
       {
@@ -93,7 +93,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -132,7 +132,7 @@
      "required": false,
      "choices": [
       {
-       "label": "추가 안함",
+       "label": "추가 안 함",
        "add": 0
       },
       {
@@ -174,7 +174,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -213,7 +213,7 @@
      "required": false,
      "choices": [
       {
-       "label": "추가 안함",
+       "label": "추가 안 함",
        "add": 0
       },
       {
@@ -255,7 +255,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -339,7 +339,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -398,7 +398,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -457,7 +457,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -516,7 +516,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -568,7 +568,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -608,15 +608,15 @@
      "required": true,
      "choices": [
       {
-       "label": "애기곰size (18*36)",
+       "label": "애기곰 (18×36)",
        "add": 0
       },
       {
-       "label": "엄마곰size (22*38)",
+       "label": "엄마곰 (22×38)",
        "add": 20000
       },
       {
-       "label": "아빠곰size (28*40)",
+       "label": "아빠곰 (28×40)",
        "add": 50000
       }
      ]
@@ -646,7 +646,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -705,7 +705,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -764,7 +764,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -824,7 +824,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
@@ -877,7 +877,7 @@
      "required": false,
      "choices": [
       {
-       "label": "작성 안함",
+       "label": "작성 안 함",
        "add": 0
       },
       {
