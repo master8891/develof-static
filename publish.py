@@ -24,7 +24,7 @@ def git(*a: str) -> str:
     return subprocess.run(["git", *a], cwd=HERE, check=True, capture_output=True, text=True).stdout.strip()
 
 
-KEEP = 2  # 사이트마다 남기는 버전 수 - 새 버전 + 지금 열려 있는 화면이 쓰는 직전 버전
+KEEP = 1  # 사이트마다 남기는 버전 수 - 직전 버전은 옛 커밋 SHA 주소로 계속 응답. jsDelivr 는 커밋 하나가 50MB 를 넘으면 처음 찾는 파일을 403 으로 거절
 
 
 def prune(current: dict[str, str]) -> int:
