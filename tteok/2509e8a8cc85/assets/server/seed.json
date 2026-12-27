@@ -1,0 +1,43 @@
+{
+ "demo": true,
+ "biz": {
+  "brand": "견본떡집",
+  "notice": "제작 견본 · 실제 주문과 결제는 받지 않음",
+  "owner": "", "phone": "", "sms": "", "fax": "", "hours": "", "kakao": "", "kakaoId": "", "email": "", "bizNo": "", "mailOrderNo": "", "bank": "", "bankHolder": "", "address": "", "intro": "", "heroImg": "", "storyImg": "",
+  "leadDays": "3",
+  "offDays": "일",
+  "dayMax": "2",
+  "occasions": "돌·백일|set4,seolgi,yanggaeng\n결혼 답례|set6,yakgwa,set4\n개업·이사|seolgi,mochi,yakgwa\n회사·단체|mochi,set4,yanggaeng",
+  "stickers": "첫돌에 와 주셔서/고맙습니다\n저희 결혼에 함께해/주셔서 고맙습니다\n새로 문 열었습니다/잘 부탁드립니다",
+  "catLead": "gift|한 분께 한 상자씩, 30개부터\nfeast|상에 올리는 떡, 1kg부터\nsweet|하나씩 포장한 간식, 20개부터",
+  "policyShipping": "가게마다 다른 배송 지역과 비용이 들어가는 자리입니다.",
+  "policyReturn": "가게마다 다른 취소·환불 기준이 들어가는 자리입니다.",
+  "seoTitle": "견본떡집 | 답례떡 예약 쇼핑몰 제작 견본",
+  "seoDesc": "답례떡과 잔치 떡을 인원으로 계산해 예약하는 쇼핑몰 제작 견본입니다. 실제 주문은 받지 않습니다.",
+  "seoType": "Store"
+ },
+ "products": [
+  {"id": "set4", "name": "4구 답례떡 세트", "desc": "송편과 인절미, 경단, 약과를 한 칸에 하나씩 담은 상자입니다.", "detail": "한 사람에 한 상자|네 칸에 서로 다른 떡을 담아 자리마다 한 상자씩 놓기 좋습니다.\n문구는 스티커로|상자 뚜껑에 붙는 스티커에 행사 이름과 인사말을 넣습니다.", "tag": "답례떡", "cat": "gift", "origin": "", "info": "구성: 송편, 인절미, 팥 경단, 약과\n크기: 11 × 11 × 4.5cm\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 3800, "was": 0, "min": 30, "imgs": ["assets/img/set4.jpg", "assets/img/set42.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "한지 띠", "add": 0}, {"label": "보자기 매듭", "add": 1500}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]},
+  {"id": "set6", "name": "6구 답례떡 세트", "desc": "여섯 칸에 떡 다섯 가지와 약과를 담은 상자입니다.", "detail": "여섯 가지를 고루|어른께 드리기에도 모자라지 않게 여섯 가지를 한 상자에 담습니다.\n문구는 스티커로|상자 뚜껑에 붙는 스티커에 두 분 이름과 인사말을 넣습니다.", "tag": "답례떡", "cat": "gift", "origin": "", "info": "구성: 송편, 인절미, 경단, 약과, 백설기, 쑥 찹쌀떡\n크기: 16.5 × 11 × 4.5cm\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 5500, "was": 0, "min": 30, "imgs": ["assets/img/set6.jpg", "assets/img/set62.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "한지 띠", "add": 0}, {"label": "보자기 매듭", "add": 1500}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]},
+  {"id": "seolgi", "name": "하트 백설기", "desc": "흰 쌀가루를 쪄서 가운데 분홍 하트를 넣은 백설기입니다.", "detail": "돌과 백일에|하나씩 따로 포장해 돌아가시는 길에 건네기 좋습니다.", "tag": "답례떡", "cat": "gift", "origin": "", "info": "구성: 백설기 1개\n크기: 6 × 6 × 4cm\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 1900, "was": 0, "min": 50, "imgs": ["assets/img/seolgi.jpg", "assets/img/seolgi2.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "투명 봉투", "add": 0}, {"label": "한지 상자", "add": 700}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]},
+  {"id": "songpyeon", "name": "오색 송편", "desc": "흰색, 쑥, 단호박, 자색고구마, 백년초 다섯 가지 빛깔 송편입니다.", "detail": "상에 바로 올리게|색이 섞이지 않게 나누어 담아 접시에 옮기기 쉽습니다.", "tag": "한 상자", "cat": "feast", "origin": "", "info": "구성: 깨 소와 콩 소 송편\n중량: 1kg에 약 35개\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 18000, "was": 0, "imgs": ["assets/img/songpyeon.jpg", "assets/img/songpyeon2.jpg"], "groups": [{"name": "구성", "text": false, "required": true, "choices": [{"label": "1kg", "add": 0}, {"label": "2kg", "add": 17000}, {"label": "3kg", "add": 33000}]}]},
+  {"id": "gyeongdan", "name": "고물 경단", "desc": "흑임자, 팥, 콩고물, 쑥고물을 묻힌 동글동글한 경단입니다.", "detail": "백일상과 돌상에|네 가지 고물을 따로 담아 섞이지 않습니다.", "tag": "한 상자", "cat": "feast", "origin": "", "info": "구성: 네 가지 고물\n중량: 1kg에 약 40개\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 21000, "was": 0, "imgs": ["assets/img/gyeongdan.jpg", "assets/img/gyeongdan2.jpg"], "groups": [{"name": "구성", "text": false, "required": true, "choices": [{"label": "1kg", "add": 0}, {"label": "2kg", "add": 20000}, {"label": "3kg", "add": 39000}]}]},
+  {"id": "injeolmi", "name": "콩고물 인절미", "desc": "찹쌀을 쳐서 볶은 콩고물을 넉넉히 묻힌 인절미입니다.", "detail": "고물은 넉넉하게|남는 고물까지 함께 담아 보냅니다.", "tag": "한 상자", "cat": "feast", "origin": "", "info": "구성: 인절미와 여분 콩고물\n중량: 1kg에 약 30개\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 16000, "was": 0, "imgs": ["assets/img/injeolmi.jpg", "assets/img/injeolmi2.jpg"], "groups": [{"name": "구성", "text": false, "required": true, "choices": [{"label": "1kg", "add": 0}, {"label": "2kg", "add": 15000}, {"label": "3kg", "add": 29000}]}]},
+  {"id": "yakgwa", "name": "꽃약과", "desc": "꽃 모양으로 찍어 튀긴 뒤 조청에 담근 약과입니다.", "detail": "나누기 쉽게|하나씩 봉해 두어 받은 날 다 드시지 않아도 됩니다.", "tag": "개별 포장", "cat": "sweet", "origin": "", "info": "구성: 약과 1개\n크기: 지름 6cm\n보관: 직사광선을 피해 실온\n사진: 견본용 3D 그림", "price": 1300, "was": 0, "min": 30, "imgs": ["assets/img/yakgwa.jpg", "assets/img/yakgwa2.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "투명 봉투", "add": 0}, {"label": "한지 상자", "add": 700}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]},
+  {"id": "yanggaeng", "name": "한 입 양갱", "desc": "팥, 단호박, 말차 세 가지 맛 양갱입니다.", "detail": "세 가지 맛을 고루|수량에 맞춰 세 가지를 같은 비율로 담습니다.", "tag": "개별 포장", "cat": "sweet", "origin": "", "info": "구성: 양갱 1개, 세 가지 맛 고루\n크기: 4 × 4 × 3.5cm\n보관: 냉장\n사진: 견본용 3D 그림", "price": 2200, "was": 0, "min": 30, "imgs": ["assets/img/yanggaeng.jpg", "assets/img/yanggaeng2.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "투명 봉투", "add": 0}, {"label": "한지 상자", "add": 700}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]},
+  {"id": "mochi", "name": "팥 찹쌀떡", "desc": "얇은 찹쌀피 안에 통팥을 가득 넣은 찹쌀떡입니다.", "detail": "흰색과 쑥 두 가지|수량의 절반씩 두 가지를 담습니다.", "tag": "개별 포장", "cat": "sweet", "origin": "", "info": "구성: 찹쌀떡 1개, 흰색·쑥 고루\n중량: 1개 70g\n보관: 받은 날 드시고 남으면 하나씩 싸서 냉동\n사진: 견본용 3D 그림", "price": 2400, "was": 0, "min": 20, "imgs": ["assets/img/mochi.jpg", "assets/img/mochi2.jpg"], "groups": [{"name": "포장", "text": false, "required": true, "choices": [{"label": "투명 봉투", "add": 0}, {"label": "한지 상자", "add": 700}]}, {"name": "스티커 문구", "text": true, "required": false, "choices": []}]}
+ ],
+ "press": [],
+ "slides": [{"img": "assets/img/hero.jpg", "title": "인원만 정하면\n끝나는 답례떡", "sub": "돌, 결혼, 개업 자리에 맞춰\n세트별 금액을 바로 계산합니다.", "cat": "calc", "btn": "인원으로 계산하기"}],
+ "faq": [
+  {"q": "몇 개부터 예약되나요", "a": "답례떡 세트는 30개부터, 하트 백설기는 50개부터입니다. 잔칫상 떡은 1kg 한 상자부터 됩니다."},
+  {"q": "언제까지 예약하면 되나요", "a": "받는 날 사흘 전까지입니다. 달력에서 쉬는 날과 마감된 날은 고를 수 없습니다."},
+  {"q": "스티커 문구를 바꿀 수 있나요", "a": "상품마다 스티커 문구 칸이 있습니다. 첫 화면의 스티커 문구에서 모양을 먼저 볼 수 있습니다."},
+  {"q": "이 가게에서 실제로 살 수 있나요", "a": "쇼핑몰 제작 견본이라 주문과 결제를 받지 않습니다. 입력한 내용은 저장되지 않습니다."}
+ ],
+ "cats": {
+  "gift": {"name": "답례떡 세트", "title": "돌·결혼·개업 답례떡 세트", "desc": "한 분께 한 상자씩 드리는 답례떡입니다. 30개부터 예약합니다."},
+  "feast": {"name": "잔칫상 떡", "title": "백일·돌·잔칫상 떡", "desc": "송편과 경단, 인절미를 1kg 상자로 담습니다."},
+  "sweet": {"name": "약과·양갱", "title": "약과·양갱·찹쌀떡 단체 간식", "desc": "하나씩 포장해 나누기 쉬운 간식입니다. 20개부터 예약합니다."}
+ }
+}
