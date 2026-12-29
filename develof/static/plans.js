@@ -43,7 +43,6 @@
       add('year', say.year.replace('{won}', won(m[kind + '_year'])));
       add('less', m[kind + '_save'] ? say.less.replace('{won}', won(m[kind + '_save'])) : '');
       add('month', say.month.replace('{won}', won(month)));
-      add('twelve', say.twelve.replace('{won}', won(month * 12)));
     }
     root.dataset.cycle = pick('cycle');
     choice('turn', pick('cycle')).checked = true;

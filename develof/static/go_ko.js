@@ -34,7 +34,7 @@
     web: ['domain', '원하는 주소(도메인)'], alarm: ['alerts', '카톡과 문자 알림'] };
   var used = { booking: said.trade, shop: 'flower' };
   var photo = '', size = typeof innerWidth === 'number' && innerWidth <= 760 ? 'phone' : 'pc', screen = 'site', spot, painted = '', before = 0, at = 'kind';
-  var shown = {}, moving = {}, rows = {};  // 금액 움직임의 마지막 값
+  var shown = {}, moving = {};  // 금액 움직임의 마지막 값
   var thumbWait;  // 작은 시안을 잠시 뒤에 다시 그리는 예약
 
   function one(s) { return form.querySelector(s); }
@@ -53,7 +53,7 @@
     function write(n) { put(name, n ? won(n) : ''); }
     if (from === value && moving[name]) return;
     shown[name] = value;
-    if (from && value && from !== value) all('[data-sum="' + name + '"]').forEach(function (e) { hit(e, '[data-road],.gk-sum,.gk-when div,.gk-bar dl div'); });
+    if (from && value && from !== value) all('[data-sum="' + name + '"]').forEach(function (e) { hit(e); });
     moving[name] = !!(from && value && from !== value && !still());
     if (!moving[name]) { write(value); return; }
     var start = null;
@@ -307,12 +307,25 @@
     });
   }
   // 왼쪽 다섯 묶음 가운데 하나
+  var gone = {};
   function tab(k) {
+    if (at !== k) gone[at] = true;
     at = k;
     all('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === k)); b.tabIndex = b.dataset.tab === k ? 0 : -1; });
     TABS.forEach(function (x) { one('#p-' + x).hidden = x !== k; });
     var next = TABS[TABS.indexOf(k) + 1];
     set('[data-fwd]', next ? fill(K.next, { name: K['tab.' + next] }) : K.again);
+    walk();
+  }
+  // 지나온 묶음 표시와 맨 위 진행 막대. 종류는 고른 뒤에만 마친 것
+  function walk() {
+    var n = 0;
+    all('[data-tab]').forEach(function (b) {
+      var k = b.dataset.tab, done = k === 'kind' ? !!S.plan && (k !== at || !!gone[k]) : !!gone[k];
+      b.setAttribute('data-done', String(done));
+      n += done;
+    });
+    one('[data-roadbox]').style.setProperty('--p', one('#pick').hidden ? 1 : Math.max(n / TABS.length, .1));
   }
 
   // 원하는 주소 찾기 - 늦게 온 답은 버리고, 확인 못 한 주소는 고를 수 있게 둠
@@ -481,13 +494,10 @@
     var on = { photo: !shop, goods: shop, three: !!p.lines.three_d, link: !!sites.length, card: !!p.lines.card, alarm: alarm };
     Object.keys(on).forEach(function (k) {
       var e = one('[data-road="' + k + '"]');
-      if (e.hidden && on[k]) { added = e; if (walked) hit(e); }
+      if (e.hidden && on[k]) added = e;
       e.hidden = !on[k];
     });
-    set('[data-roadthree]', on.three ? text.three[S.three] : '');
-    set('[data-roadlink]', on.link ? built.ids.links[sites[0]][0] + (sites.length > 1 ? ' +' + (sites.length - 1) : '') : '');
     one('[data-gift="talk"]').hidden = !id || S.show.indexOf('kakao') < 0;
-    one('[data-gift="alarm"]').hidden = !alarm;
     // 좁은 화면에서 새로 생긴 칸이 보이게 이동
     if (walked && added) box.scrollLeft = added.offsetLeft - box.clientWidth / 2 + added.offsetWidth / 2;
     walked = true;
@@ -508,16 +518,14 @@
     var p = picked(), s = p.sums, id = p.id, open = sale === 'open', buy = buying(), x = id ? item() : null;
     options();
     one('[data-wait]').hidden = one('[data-barwait]').hidden = known;
-    ['[data-priced]', '[data-dues]', '[data-vat]', '[data-more]', '[data-roadpct]'].forEach(function (q) { one(q).hidden = !known; });
+    ['[data-priced]', '[data-dues]', '[data-vat]', '[data-more]'].forEach(function (q) { one(q).hidden = !known; });
     set('[data-mine]', fill(K[id === 'shop' ? 'shopname' : 'homename'], { name: S.name || text.ourshop }));
     LINES.forEach(function (k) {
-      var row = p.lines[k], box = one('[data-line="' + k + '"]'), now = row ? row.join() : '';
+      var row = p.lines[k], box = one('[data-line="' + k + '"]');
       box.hidden = !row;
-      if (row && walked && rows[k] !== now) hit(box);
-      rows[k] = now;
       if (row) { set('[data-title="' + k + '"]', row[0]); set('[data-amt="' + k + '"]', won(row[1])); }
     });
-    one('[data-inalarm]').hidden = id === 'intro';
+    one('[data-inalarm]').hidden = one('[data-inadmin]').hidden = id === 'intro';
     all('[data-pct]').forEach(function (e) { e.textContent = price.percent; });
     money('total', id && s.total);
     money('deposit', id && s.deposit);
@@ -535,18 +543,19 @@
     put('later', after);
     one('[data-termbox]').hidden = !month;
     all('[data-term]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.term === S.term)); });
-    set('[data-termnote]', K['term.none']);
     if (month) {
       set('[data-termwon="year"]', fill(K['later.year'], { won: won(year) }));
       set('[data-termwon="month"]', fill(K['later.month'], { won: won(month) }));
-      set('[data-termsub="year"]', month * 12 > year ? fill(K['term.year'], { won: won(month * 12 - year) }) : K['term.yearly']);
-      set('[data-termsub="month"]', fill(K['term.month'], { won: won(month * 12) }));
+      // 월 결제의 1년 합계에 줄, 그 옆에 아끼는 금액
+      set('[data-termsum]', month * 12 > year ? won(month * 12) : '');
+      set('[data-termsub="year"]', month * 12 > year ? fill(K['term.year'], { won: won(month * 12 - year) }) : '');
     }
 
     var chosen = Object.keys(p.lines).map(function (k) { return p.lines[k][0]; });
     if (id === 'shop' && S.pay !== 'card') chosen.push(text.bank);
     one('[data-alarmrow]').hidden = S.plan === 'intro';
     road(p, id);
+    walk();
     put('chosen', chosen.concat(fill(K.look, { name: text.concept[S.concept] }), wants()).join(', '));
     var spoken = id ? fill(K.say, { total: won(s.total), deposit: won(s.deposit), balance: won(s.balance) }) + (after ? fill(K.saylater, { later: after }) : '') : '';
     if (one('[data-say]').textContent !== spoken) set('[data-say]', spoken);
@@ -733,7 +742,7 @@
   }
   // 그 칸 옆에 이유를 적고 가게 정보 묶음으로 이동
   function wrong(k, detail) {
-    set('[data-why="' + k + '"]', K[detail.indexOf(':') < 0 && SHOP[k][2] ? 'bad.' + SHOP[k][2] : 'bad.long']);
+    set('[data-why="' + k + '"]', K[detail.indexOf('폐업') > 0 ? 'bad.closed' : detail.indexOf(':') < 0 && SHOP[k][2] ? 'bad.' + SHOP[k][2] : 'bad.long']);
     say('', '');
     tab('info');
     history.replaceState(history.state, '', '#options');
