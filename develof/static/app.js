@@ -507,6 +507,50 @@
     fit(); draw();
   })();
 
+  // /package/ 손님 화면과 사장님 화면 눌러 보기 - 가까워지면 받고, 업종을 고르면 두 화면 교체
+  var tp = qs('[data-tp]');
+  if (tp && 'ResizeObserver' in window) (function () {
+    var frames = qsa('iframe', tp), near = false;
+    function pick() {
+      var kind = qs('[name=tp]:checked', tp);
+      tp.dataset.show = qs('[name=tpw]:checked', tp).value;
+      frames.forEach(function (f) {
+        var u = kind.dataset[f.dataset.who];
+        qs('a', f.closest('figure')).href = u;
+        if (near && f.dataset.now !== u) { f.dataset.now = u; f.classList.remove('on'); f.contentWindow.location.replace(u); }
+      });
+    }
+    frames.forEach(function (f) {
+      f.addEventListener('load', function () {
+        var d = f.contentDocument, bar = d && qs('a[href$="/package/"]', d);
+        if (!f.dataset.now || !d) return;
+        if (bar) { bar.parentNode.remove(); d.documentElement.style.setProperty('--bar', '0px'); }  // 샘플 위의 안내 줄
+        d.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.pathname.indexOf('/space/')) a.target = '_blank'; }, true);
+        f.classList.add('on');
+      });
+      new ResizeObserver(function () { var b = f.parentNode, z = b.clientWidth / 390; if (z) { f.style.height = b.clientHeight / z + 'px'; f.style.transform = 'scale(' + z + ')'; } }).observe(f.parentNode);
+    });
+    tp.addEventListener('change', pick);
+    new IntersectionObserver(function (es, me) { if (es.some(function (e) { return e.isIntersecting; })) { me.disconnect(); near = true; pick(); } }, { rootMargin: '400px' }).observe(tp);
+  })();
+
+  // 다음 화면 미리 받기. Cloudflare 는 저장본이 10초를 넘기면 미리 받기를 503 으로 거절하므로, 내용 없는 요청으로 새로 만들게 한 뒤 받음
+  var ahead = {};
+  function warm(links) {
+    links.forEach(function (a) {
+      var u = a.pathname + a.search;
+      if (a.origin !== location.origin || a.pathname === location.pathname || !/\/$/.test(a.pathname) || /^\/(clients|my|draft|api|blog|space|cdn-cgi)\//.test(u) || ahead[u]) return;
+      ahead[u] = 1;
+      fetch(u, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        if (r.ok) setTimeout(function () { var s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [u], eagerness: 'immediate' }] }); document.head.append(s); }, 300);
+      }).catch(function () {});
+    });
+  }
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !(navigator.connection && navigator.connection.saveData)) {
+    addEventListener('load', function () { warm(qsa('.top nav.main a, .top a.btn')); });
+    document.addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) warm([a]); });
+  }
+
   // 보일 때만 도는 영상 하나 - 움직임 줄이기와 데이터 절약에서는 사진
   qsa('video[data-play]').forEach(function (v) {
     var m = v.dataset.srcM && matchMedia('(max-width:600px)').matches ? 'M' : '';  // 휴대폰 폭에서는 세로 영상

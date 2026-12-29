@@ -967,6 +967,44 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 @media (min-width:761px) and (max-width:1100px){.h-made{grid-template-columns:repeat(3,minmax(0,1fr))}.h-made a:first-child{grid-column:1/3}}
 .h-made h3{margin-top:9px;line-height:1.4}
 .h-made p{line-height:1.5}
+/* 예약 홈페이지: 손님과 사장님 화면 눌러 보기 */
+.tp .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px clamp(28px,3.4vw,72px);align-items:center}
+.tp-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tp-pick span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600;cursor:pointer}
+.tp-pick :checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tp-pick :focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.tp-pick.tp-who{display:none}
+.tp .points{max-width:460px}.tp .points li{font-size:16px}
+.tp-one{width:clamp(250px,20vw,330px);margin:0}
+.tp-ph{position:relative;aspect-ratio:9/17;overflow:hidden;border:8px solid var(--ink);border-radius:32px;background:var(--bg);box-shadow:0 20px 44px -12px rgb(20 50 38/.35)}
+.tp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.tp-ph iframe{position:absolute;inset:0 auto auto 0;width:390px;height:100%;border:0;transform-origin:0 0;opacity:0;background:var(--bg);transition:opacity .25s}
+.tp-ph iframe.on{opacity:1}
+.tp-one figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:16px}
+.tp-one a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1101px){.lit .mosaic.six{grid-template-columns:repeat(6,minmax(0,1fr));--cut:4/3;gap:16px}}
+.tour{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+.lit .tour .shot{--cut:8/5}
+.tour-ed{grid-row:span 2;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-content:start;align-items:center}
+.tour-ed .shot{grid-column:1/-1}.tour-ed .shot>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tour-ed p{grid-column:1;color:var(--muted);font-size:16px}.tour-ed .btn{grid-column:2;grid-row:2/4}
+.tour-ed h3{margin-top:12px;font-size:clamp(20px,1.7vw,26px)}
+.pk-pair .prices .srow{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.pk-pair .prices .srow p{grid-column:1/-1;max-width:none}
+.pk-pair .prices .srow>.tiers:not(.one){grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;margin-top:8px}
+.pk-pair .prices .srow>.tiers:not(.one) div{justify-content:start}.pk-pair .prices .srow>.tiers:not(.one) strong{justify-self:start}
+.pk-pair .prices .srow>.btn,.pk-pair .prices .srow>b{grid-column:2!important;grid-row:1!important}
+.h-sec:has(.h-pair)+.h-sec.h-tint{padding-top:var(--sec)}
+.feecalc .fees .sum{display:block;border:0;padding:0 0 14px}
+.feecalc .fees .sum dt{font-size:17px}.feecalc .fees .sum dd{margin:0;font-size:clamp(44px,4.4vw,68px);line-height:1.15;letter-spacing:-.04em}
+.band.pk-end,.band.pk-end h2{background:none}
+.pk-end .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;text-align:start}
+.band.pk-end h2,.band.pk-end h2+.btn{margin:0}
+@media (max-width:1100px){.tp .wrap{gap:20px 24px}.tp-one{width:clamp(210px,28vw,300px)}.tour{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.tour-ed{grid-column:1/-1;grid-row:auto}.tour-ed .shot{--cut:2/1!important}}
+@media (max-width:760px){
+  .tp .wrap{grid-template-columns:minmax(0,1fr);gap:16px}.tp-pick.tp-who{display:grid;grid-template-columns:1fr 1fr;margin:0}.tp-pick span{padding:0 14px}
+  .tp-one{width:min(100%,310px);margin-inline:auto}.tp-ph{aspect-ratio:9/15}.tp[data-show=guest] [data-of=owner],.tp[data-show=owner] [data-of=guest]{display:none}
+  .tour{grid-template-columns:1fr 1fr;gap:14px 12px}
+}
 .h-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,5vw,110px)}
 .h-cost li a{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:13px 0}
 .h-cost a:hover h3{color:var(--accent)}
