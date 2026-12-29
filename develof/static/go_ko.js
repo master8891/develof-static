@@ -542,8 +542,6 @@
       set('[data-termsub="year"]', month * 12 > year ? fill(K['term.year'], { won: won(month * 12 - year) }) : K['term.yearly']);
       set('[data-termsub="month"]', fill(K['term.month'], { won: won(month * 12) }));
     }
-    var care = price.tiers.filter(function (x) { return x.id === 'care'; })[0];
-    set('[data-edits]', care && care.edits ? fill(text.edits, { n: care.edits }) + ', ' : '');
 
     var chosen = Object.keys(p.lines).map(function (k) { return p.lines[k][0]; });
     if (id === 'shop' && S.pay !== 'card') chosen.push(text.bank);

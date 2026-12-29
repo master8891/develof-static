@@ -48,7 +48,6 @@
     root.dataset.cycle = pick('cycle');
     choice('turn', pick('cycle')).checked = true;
     all('[data-only]').forEach(function (e) { e.hidden = e.dataset.only.split(' ').indexOf(kind) < 0; });
-    one('[data-who]').textContent = choice('kind', kind).dataset.name;
 
     var amounts = [deposit, total - deposit, year, year], top = Math.max.apply(null, amounts);
     all('[data-bar]').forEach(function (bar, i) {
