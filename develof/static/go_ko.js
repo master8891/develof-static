@@ -826,7 +826,7 @@
     data.term = S.term === 'month' ? 'monthly' : 'yearly';  // 운영비 내는 방법
     if (Object.keys(p.quantities).length) data.quantities = p.quantities;
     if (buy) { data.buy = true; data.total = p.sums.total; data.monthly = p.sums.monthly; data.refund_ver = built.ver; if (owner) data.owner_kind = owner; if (bizNo) data.info = { biz_no: bizNo };
-      data.terms_ver = built.terms; data.sure = val('sure'); data.portfolio = !one('[name=hide]').checked; }
+      data.terms_ver = built.terms; data.sure = fill(K['deal.fill'], { word: val('sure').trim() }); data.portfolio = !one('[name=hide]').checked; }
     var key = JSON.stringify(data);
     if (key !== last) { last = key; requestId = random(); }  // 같은 내용의 다시 누름은 한 건
     data.request_id = requestId;

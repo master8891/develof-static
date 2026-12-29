@@ -37,7 +37,7 @@
   }
 
   // ── DEVELOF Accounts SSO (Authorization Code + PKCE, 기존 Flutter 앱과 같은 흐름) ──
-  var APP = typeof Mirisan !== 'undefined';  // 산길잡이 안드로이드 앱 안의 화면
+  var APP = typeof Mirisan !== 'undefined';  // 등산 커뮤니티 안드로이드 앱 안의 화면
   var auth = {
     access: LS.get('dv_access'), refresh: LS.get('dv_refresh'), user: null,
     redirectUri: function () { return location.origin + '/auth/callback'; },  // accounts 화이트리스트와 동일(슬래시 없음)
@@ -117,7 +117,7 @@
   var cb = qs('.auth-callback');
   if (cb && !APP && /[?&]state=app\./.test(location.search)) {
     var app = 'mirisan://auth' + location.search, go = document.createElement('a');
-    go.className = 'btn primary'; go.href = app; go.textContent = '산길잡이 앱으로 돌아가기'; qs('.wait', cb).replaceWith(go);
+    go.className = 'btn primary'; go.href = app; go.textContent = '등산 커뮤니티 앱으로 돌아가기'; qs('.wait', cb).replaceWith(go);
     location.href = app;
   } else if (cb) {
     auth.complete().then(function () { return auth.me(); }).then(function () {
@@ -541,9 +541,14 @@
       var u = a.pathname + a.search;
       if (a.origin !== location.origin || a.pathname === location.pathname || !/\/$/.test(a.pathname) || /^\/(clients|my|draft|api|blog|space|cdn-cgi)\//.test(u) || ahead[u]) return;
       ahead[u] = 1;
-      fetch(u, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-        if (r.ok) setTimeout(function () { var s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [u], eagerness: 'immediate' }] }); document.head.append(s); }, 300);
-      }).catch(function () {});
+      (function ask(left) {  // 새 저장본(HIT, 8초 안쪽)이 된 것을 확인하고 받음
+        fetch(u, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+          var kept = r.headers.get('cf-cache-status');
+          if (!r.ok || !left) return;
+          if (kept && (kept !== 'HIT' || +r.headers.get('age') > 7)) return setTimeout(ask, 400, left - 1);
+          var s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [u], eagerness: 'immediate' }] }); document.head.append(s);
+        }).catch(function () {});
+      })(8);
     });
   }
   if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !(navigator.connection && navigator.connection.saveData)) {
@@ -565,10 +570,10 @@
 
   // 첫 화면 영상 - 여러 공간이 차례로 이어짐
   var sp = qs('.splash,[data-reel]');
-  if (sp) (function () {
+  qsa('.splash,[data-reel]').forEach(function (sp) {
     var all = qsa('.reel video,[data-clips] video', sp), slots = []; all.forEach(function (v) { if ('alt' in v.dataset) slots[slots.length - 1].push(v); else slots.push([v]); });  // 한 차례를 나눠 쓰는 영상은 한 바퀴마다 교대
     var clips = slots.map(function (s) { return s[0]; }), tabs = qsa('.chapters button,[data-tabs] button', sp), hold = qs('.hold', sp), walkNow = qs('.walk-now', sp);
-    var sample = qs('[data-sample]', sp), sides = qsa('[data-side] video', sp), retry = +sp.dataset.reel || 3000;  // 첫 화면의 샘플 단추, 옆 영상 둘, 못 받은 영상을 넘기는 시간
+    var sample = qs('[data-sample]', sp), sides = qsa('[data-side] video', sp), retry = +sp.dataset.reel || 3000;  // 첫 화면의 샘플 단추, 짝이 되는 휴대폰 영상, 못 받은 영상을 넘기는 시간
     var small = matchMedia('(max-width:600px)').matches, at = 0, seen = true;
     var run = !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData);
     function load(v) { if (v.getAttribute('src')) return; v.poster = small && v.dataset.posterM || v.dataset.poster; feed(v, small && v.dataset.srcM ? 'M' : ''); }
@@ -577,20 +582,21 @@
       var v = clips[at], on = run && seen && !document.hidden && !qs('.walkbox[open]');
       if (on && v.error) { v.removeAttribute('src'); load(v); }  // 미리 받다가 실패한 영상은 차례가 되면 다시 받고, 또 실패하면 다음으로
       if (on) { var p = v.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { run = false; mark(); } }); } else v.pause();
-      sides.forEach(function (s) {  // 휴대폰 폭에서는 옆 영상 정지
-        if (!on || innerWidth <= 760) return s.pause();
+      sides.forEach(function (s, n) {  // 차례인 쇼핑몰의 휴대폰 화면만 표시, 휴대폰 폭에서는 그림만
+        s.classList.toggle('on', n === at); if (n === at && !s.poster) s.poster = s.dataset.poster;
+        if (!on || n !== at || innerWidth <= 760) return s.pause();
         if (!s.getAttribute('src')) feed(s, '');
         var q = s.play(); if (q) q.catch(function () {});
       });
     }
     function show(i) {
-      clips[at].pause(); at = (i + clips.length) % clips.length;
+      clips[at].pause(); sides.forEach(function (s) { try { s.currentTime = 0; } catch (e) {} }); at = (i + clips.length) % clips.length;
       var s = slots[at]; if (s.length > 1) { if (s.seen) s.push(s.shift()); s.seen = true; clips[at] = s[0]; tabs[at].dataset.id = s[0].dataset.id; tabs[at].lastChild.textContent = s[0].dataset.name; }
       var v = clips[at]; load(v); try { v.currentTime = 0; } catch (e) {}
       all.forEach(function (c) { c.classList.toggle('on', c === v); });
       tabs.forEach(function (t, n) { t.setAttribute('aria-current', n === at); t.firstChild.style.setProperty('--p', n < at ? '100%' : '0%'); });
       if (walkNow) walkNow.dataset.walk = tabs[at].dataset.id;
-      if (sample) sample.href = '/space/' + tabs[at].dataset.id + '/';
+      if (sample) sample.href = tabs[at].dataset.href || '/space/' + tabs[at].dataset.id + '/';
       tick(); sync();
     }
     function tick() {
@@ -606,7 +612,7 @@
     new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: small ? .45 : 0 }).observe(sp);
     (function draw() { if (seen && run) tick(); requestAnimationFrame(draw); })();
     mark(); show(0);
-  })();
+  });
 
   // 한 칸에서 번갈아 보이는 두 가게 - 영상이 끝나거나 6초마다 교대, 누르거나 올려 둔 동안은 그대로
   var turns = qsa('.turn');
