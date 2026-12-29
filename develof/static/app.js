@@ -508,10 +508,13 @@
   })();
 
   // 보일 때만 도는 영상 하나 - 움직임 줄이기와 데이터 절약에서는 사진
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) qsa('video[data-play]').forEach(function (v) {
+  qsa('video[data-play]').forEach(function (v) {
+    var m = v.dataset.srcM && matchMedia('(max-width:600px)').matches ? 'M' : '';  // 휴대폰 폭에서는 세로 영상
+    if (m) v.poster = v.dataset.posterM;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
     new IntersectionObserver(function (es) {
       if (!es[es.length - 1].isIntersecting) return v.pause();
-      if (!v.getAttribute('src')) feed(v, '');
+      if (!v.getAttribute('src')) feed(v, m);
       var p = v.play(); if (p) p.catch(function () {});
     }, { threshold: .25 }).observe(v);
   });
