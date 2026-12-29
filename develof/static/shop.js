@@ -3,13 +3,13 @@
   'use strict';
   var root = document.querySelector('[data-sale]');
   if (!root) return;
-  // 금액은 원. 빌드 때 값으로 시작하고 판매 서버 답을 받으면 바꿈
-  var sale = JSON.parse(root.dataset.sale), count = { goods: 0, page: 0 };
+  // 금액은 원. 빌드 때 값으로 시작하고 판매 서버 답을 받으면 바꿈. say 는 그 언어의 말
+  var sale = JSON.parse(root.dataset.sale), say = sale.say, count = { goods: 0, page: 0 };
   var MONEY = ['base', 'card', 'card_total', 'goods_price', 'page_price', 'move', 'month', 'year', 'join', 'yearly', 'booking', 'holiday', 'domain'];
-  var REFUND = { 100: '전액', 50: '절반', 0: '환불 없음' };
   function all(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
   function one(s) { return root.querySelector(s); }
-  function won(n) { return n % 10000 ? n.toLocaleString('ko-KR') + '원' : n / 10000 + '만원'; }
+  function num(text, n) { return text.replace('{n}', n); }
+  function won(n) { return say.man && !(n % 10000) ? num(say.man, n / 10000) : num(say.won, n.toLocaleString('en-US')); }
   function step(k) { return k === 'goods' ? sale.goods_step : 1; }
 
   var tabs = all('[data-tab]'), pics = all('[data-pic]');
@@ -23,11 +23,11 @@
   // 계약금 계산은 신청 화면(go_ko.js)과 같은 식
   function draw() {
     var card = one('[name=pay]:checked').value === 'card', move = one('[name=move]').checked;
-    var lines = [['쇼핑몰', sale.base]], bundles = count.goods / sale.goods_step;
-    if (card) lines.push(['카드 결제 연동', sale.card]);
-    if (count.goods) lines.push(['상품 ' + count.goods + '개 추가', bundles * sale.goods_price]);
-    if (count.page) lines.push(['안내 페이지 ' + count.page + '장', count.page * sale.page_price]);
-    if (move) lines.push(['쓰던 홈페이지 옮기기', sale.move]);
+    var lines = [[say.shop, sale.base]], bundles = count.goods / sale.goods_step;
+    if (card) lines.push([say.card, sale.card]);
+    if (count.goods) lines.push([num(say.goods, count.goods), bundles * sale.goods_price]);
+    if (count.page) lines.push([num(say.page, count.page), count.page * sale.page_price]);
+    if (move) lines.push([say.move, sale.move]);
     var total = lines.reduce(function (n, x) { return n + x[1]; }, 0), deposit = Math.ceil(total * sale.percent / 1000000) * 10000;
     one('[data-lines]').innerHTML = lines.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + won(x[1]) + '</dd></div>'; }).join('');
     one('[data-total]').textContent = won(total);
@@ -35,12 +35,12 @@
     one('[data-bal]').textContent = won(total - deposit);
     all('[data-q]').forEach(function (box) {
       var k = box.dataset.q, buttons = box.querySelectorAll('button');
-      box.querySelector('output').textContent = k === 'goods' ? sale.goods_in + count.goods + '개' : count.page + '장';
+      box.querySelector('output').textContent = k === 'goods' ? num(say.goods_n, sale.goods_in + count.goods) : num(say.page_n, count.page);
       buttons[0].disabled = !count[k];
       buttons[1].disabled = count[k] >= sale[k + '_top'];
     });
     // 신청 화면이 #d= 에서 읽는 이름, goods 는 묶음 수
-    var href = '/go/#d=' + btoa(JSON.stringify({ plan: 'shop', trade: 'flower', pay: card ? 'card' : 'bank', goods: bundles, page: count.page, move: move }));
+    var href = say.go + '#d=' + btoa(JSON.stringify({ plan: 'shop', trade: 'flower', pay: card ? 'card' : 'bank', goods: bundles, page: count.page, move: move }));
     all('[data-sk-go]').forEach(function (a) { a.setAttribute('href', href); });
   }
   all('[data-q]').forEach(function (box) {
@@ -70,7 +70,7 @@
     Object.keys(more).forEach(function (k) { if (typeof more[k] === 'number') next[k] = more[k]; });
     Object.keys(next).forEach(function (k) { sale[k] = next[k]; });
     all('[data-v]').forEach(function (e) { var k = e.dataset.v; e.textContent = MONEY.indexOf(k) >= 0 ? won(sale[k]) : sale[k]; });
-    all('[data-refund]').forEach(function (e) { var n = refund[e.dataset.refund]; if (typeof n === 'number') e.textContent = REFUND[n] || n + '%'; });
+    all('[data-refund]').forEach(function (e) { var n = refund[e.dataset.refund]; if (typeof n === 'number') e.textContent = say.refund[n] || n + '%'; });
     Object.keys(count).forEach(function (k) { count[k] = Math.min(sale[k + '_top'], Math.ceil(count[k] / step(k)) * step(k)); });
     draw();
   }

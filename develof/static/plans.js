@@ -39,7 +39,14 @@
 
     if (!shop) ['render', 'walk'].forEach(function (k) { add(k, sale.soon[k] ? say.soon : '+' + won(m[kind + '_' + k])); });
     add('card', sale.soon.card ? say.soon : '+' + won(m.card));
-    if (month) { add('year', won(m[kind + '_year'])); add('month', won(month)); }
+    if (month) {
+      add('year', say.year.replace('{won}', won(m[kind + '_year'])));
+      add('less', m[kind + '_save'] ? say.less.replace('{won}', won(m[kind + '_save'])) : '');
+      add('month', say.month.replace('{won}', won(month)));
+      add('twelve', say.twelve.replace('{won}', won(month * 12)));
+    }
+    root.dataset.cycle = pick('cycle');
+    choice('turn', pick('cycle')).checked = true;
     all('[data-only]').forEach(function (e) { e.hidden = e.dataset.only.split(' ').indexOf(kind) < 0; });
     one('[data-who]').textContent = choice('kind', kind).dataset.name;
 
@@ -63,6 +70,7 @@
       next[k] = p.price;
       next[k + '_year'] = p.second_year_yearly;
       next[k + '_month'] = p.second_year_monthly || 0;
+      next[k + '_save'] = Math.max(next[k + '_month'] * 12 - next[k + '_year'], 0);
     });
     ['render', 'walk'].forEach(function (k) {
       var prices = by(d.three_d, k).prices || {};
@@ -72,7 +80,7 @@
     if (Object.keys(next).some(function (k) { return typeof next[k] !== 'number'; }) || !(d.deposit_percent > 0)) return;
     var pg = d.pg_fees || {}, refund = d.refund || {};
     var more = { join: pg.join_fee, yearly: pg.yearly_fee }, count = { goods: (by(d.quantities, 'goods').included || {}).shop, rate: pg.rate_percent };
-    (d.tiers || []).forEach(function (t) { more[t.id + '_month'] = t.monthly; more[t.id + '_year'] = t.yearly; count[t.id + '_edits'] = t.edits; });
+    (d.tiers || []).forEach(function (t) { more[t.id + '_month'] = t.monthly; more[t.id + '_year'] = t.yearly; more[t.id + '_save'] = t.monthly * 12 - t.yearly; more[t.id + '_twelve'] = t.monthly * 12; count[t.id + '_edits'] = t.edits; });
     Object.keys(more).forEach(function (k) { if (typeof more[k] === 'number') next[k] = more[k]; });
     Object.keys(next).forEach(function (k) { sale.won[k] = next[k]; });
     Object.keys(count).forEach(function (k) { if (typeof count[k] === 'number') sale.num[k] = count[k]; });
@@ -85,7 +93,10 @@
     draw();
   }
 
-  root.addEventListener('change', draw);
+  root.addEventListener('change', function (e) {
+    if (e && e.target && e.target.name === 'turn') choice('cycle', e.target.value).checked = true;  // 유지보수비 구역의 월, 1년 단추는 위 계산과 같은 선택
+    draw();
+  });
   addEventListener('pageshow', draw);  // 뒤로 가기로 되살아난 선택값과 금액 맞춤
   var asked = /[?&]plan=(booking|shop|intro)(&|$)/.exec(location.search);  // 첫 화면에서 고른 상품
   if (asked) choice('kind', asked[1]).checked = true;
