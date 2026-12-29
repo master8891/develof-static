@@ -484,6 +484,38 @@
     sync();
   });
 
+  // 이름과 업종을 고르면 바뀌는 시안 - 화면에 가까워지면 틀을 받고, 고른 값은 제작 의뢰 주소의 # 뒤에 담음
+  var mk = qs('[data-mk]');
+  if (mk && 'ResizeObserver' in window) (function () {
+    var frames = qsa('iframe', mk), name = qs('.mk-name', mk), go = qs('[data-mk-go]', mk), see = qs('[data-mk-see]', mk), wait;
+    function draw() {
+      var kind = qs('[name=mk]:checked', mk), k = kind.value, color = qs('[name=mkc]:checked', mk).value, mine = name.value.trim(), shop = k === 'flower' || k === 'tteok';
+      frames.forEach(function (f) {
+        var w = f.contentWindow;
+        if (w && typeof w.render === 'function') { w.render({ name: mine || name.placeholder, trade: k, color: color, concept: 'wide', blocks: ['about', 'photos', shop ? 'goods' : 'book', 'map'] }); f.classList.add('on'); }
+      });
+      go.href = go.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify({ name: mine, trade: k, color: color }))));
+      see.href = kind.dataset.see; see.textContent = kind.dataset.name + ' ' + see.dataset.say;
+    }
+    function fit() {
+      frames.forEach(function (f) { var b = f.parentNode, z = b.clientWidth / f.dataset.w; if (!z) return; f.style.width = f.dataset.w + 'px'; f.style.height = b.clientHeight / z + 'px'; f.style.transform = 'scale(' + z + ')'; });
+    }
+    mk.addEventListener('input', function () { clearTimeout(wait); wait = setTimeout(draw, 60); });
+    frames.forEach(function (f) { f.addEventListener('load', draw); });
+    new ResizeObserver(fit).observe(qs('.mk-view', mk));
+    new IntersectionObserver(function (es, me) { if (!es.some(function (e) { return e.isIntersecting; })) return; me.disconnect(); frames.forEach(function (f) { f.src = f.dataset.src; }); }, { rootMargin: '500px' }).observe(mk);
+    fit(); draw();
+  })();
+
+  // 보일 때만 도는 영상 하나 - 움직임 줄이기와 데이터 절약에서는 사진
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) qsa('video[data-play]').forEach(function (v) {
+    new IntersectionObserver(function (es) {
+      if (!es[es.length - 1].isIntersecting) return v.pause();
+      if (!v.getAttribute('src')) feed(v, '');
+      var p = v.play(); if (p) p.catch(function () {});
+    }, { threshold: .25 }).observe(v);
+  });
+
   // 첫 화면 영상 - 여러 공간이 차례로 이어짐
   var sp = qs('.splash,[data-reel]');
   if (sp) (function () {

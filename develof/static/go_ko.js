@@ -313,8 +313,10 @@
     at = k;
     all('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === k)); b.tabIndex = b.dataset.tab === k ? 0 : -1; });
     TABS.forEach(function (x) { one('#p-' + x).hidden = x !== k; });
+    // 단추 이름은 다음에 할 일. 마지막 묶음에서는 제작 의뢰 단추만 남음
     var next = TABS[TABS.indexOf(k) + 1];
-    set('[data-fwd]', next ? fill(K.next, { name: K['tab.' + next] }) : K.again);
+    if (form.toggleAttribute) form.toggleAttribute('data-last', !next);
+    all('[data-fwd]').forEach(function (b) { b.textContent = next ? K['do.' + next] || fill(K.next, { name: K['tab.' + next] }) : K.again; });
     walk();
   }
   // 지나온 묶음 표시와 맨 위 진행 막대. 종류는 고른 뒤에만 마친 것
