@@ -1023,7 +1023,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .h-cost li p{grid-column:1;font-size:15px;color:var(--muted)}
 .h-cost li b{grid-column:2;grid-row:1;justify-self:end;line-height:1.3;font-size:30px;letter-spacing:-.03em;white-space:nowrap}
 .h-end{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:12px;font-size:15px;color:var(--muted)}
-/* 왼쪽은 1년과 2년에 내는 돈, 오른쪽은 따로 알아볼 때와의 비교 */
+/* 왼쪽은 한 곳에서 맡는 일과 내는 돈, 오른쪽은 전화와 카톡으로 받을 때와의 비교 */
 .h-why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:28px clamp(36px,4vw,84px);align-items:center}
 .h-sum h2{margin:0;font-size:clamp(26px,1.9vw,36px);line-height:1.32;letter-spacing:-.04em}
 .h-sum p{margin:10px 0 20px;font-size:17px;color:var(--muted)}
@@ -1036,6 +1036,23 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 @media (min-width:1101px){.h-sum dl div+div{margin-top:14px;padding-top:14px;border-top-width:1px}}
 @media (max-width:1100px){.h-sum dl div+div{padding-inline-start:24px;border-inline-start-width:1px}}
 .h-why .vs :is(th,td){padding-block:9px}
+.h-why{scroll-margin-top:90px}
+.h-auto h2{margin:0;font-size:clamp(26px,1.9vw,36px);line-height:1.32;letter-spacing:-.04em}.h-auto h2 strong{font-weight:inherit;color:var(--accent)}
+.h-auto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:end}.h-auto .vs{grid-column:1/-1}
+.h-auto .au-pick{margin:0;flex-wrap:nowrap}
+.h-auto:has([value=shop]:checked) [data-au=booking],.h-auto:has([value=booking]:checked) [data-au=shop]{display:none}
+.one{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:18px 0 20px;padding:0;list-style:none}
+.one li{position:relative;padding-inline-start:28px;font-size:18px;font-weight:600;line-height:1.45}
+.one li::before{content:"";position:absolute;inset-inline-start:2px;top:7px;width:13px;height:7px;border:solid var(--accent);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.h-sum small a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.gv-auto{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:761px){.gv-auto .vs :is(th,td){padding:9px 14px}.gv-auto .vs th:first-child{padding-inline-start:0}.gv-auto .vs td:nth-child(3){padding-inline-start:42px;font-size:17px}.gv-auto .vs td:nth-child(3)::before{inset-inline-start:16px;top:15px}.gv-auto .vs thead th{font-size:16px}}
+.gv-year .in6{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 홈페이지 두 종류를 오가는 줄 */
+.kinds{display:flex;gap:8px;margin-top:14px;margin-bottom:-6px}
+.kinds a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--tint);font-size:16px;font-weight:600}
+.kinds a[aria-current]{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:760px){.h-auto{grid-template-columns:minmax(0,1fr)}.h-auto .au-pick label{flex:1}.gv-year .in6{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds{margin-block:12px}.kinds a{flex:1;justify-content:center}}
 /* 오픈 예정과 마지막 단추 */
 .h-next .wrap{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:20px}
 .h-soon,.h-ready{padding:26px 30px;border-radius:14px;background:var(--tint)}
@@ -1051,7 +1068,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-show{grid-template-columns:minmax(290px,1fr) minmax(0,1.35fr)}
   .h-say{padding:20px 14px 20px 24px}.h-say h1{font-size:26px}
   .h-pcs{aspect-ratio:auto;min-height:350px}
-  .h-why .wrap{grid-template-columns:minmax(0,1fr)}.h-sum dl{grid-template-columns:1fr 1.4fr}.h-sum h2 br{display:none}
+  .h-why .wrap{grid-template-columns:minmax(0,1fr)}.h-sum dl{grid-template-columns:1fr 1.4fr}
   .h-made .h-pic,.h-made a:first-child .h-pic{height:172px}
   .h-pair{gap:32px}
   .h-cost li b{font-size:25px}
@@ -1064,7 +1081,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-show{display:flex;flex-direction:column;height:auto;margin:0 -20px;border-radius:0}
   .h-pcs{order:-2;aspect-ratio:3/2;height:auto;min-height:0;max-height:none}
   .h-line{order:-1;padding:0 14px 0 4px;border-radius:0}
-  .h-tabs{gap:8px}.h-tabs button{padding-bottom:6px}.h-tabs b{font-size:15px;letter-spacing:-.03em}.h-tabs span{display:none}
+  .h-tabs{gap:8px}.h-tabs button{padding-bottom:6px}.h-tabs b{font-size:15px;letter-spacing:-.03em}
   .h-say{align-self:stretch;padding:18px 20px 20px}
   .h-say h1{font-size:27px}.h-pts{margin:4px 0 10px}.h-pts ul{display:grid}.h-pts li{padding-block:1px;line-height:1.35}.h-pts li::before{inset-block:3px}
   .h-go{display:grid;grid-template-columns:auto 1fr;gap:8px}.h-go .btn{width:100%;justify-content:center;padding:0 16px;font-size:16px}

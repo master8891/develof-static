@@ -365,7 +365,7 @@
         set('[data-webnote]', K[list.some(function (x) { return x.free !== false; }) ? 'web.pick' : 'web.none']);
       });
   }
-  // 고른 주소와 알림을 신청에 담을 값으로. 소개 홈페이지는 보낼 알림이 없음
+  // 고른 주소와 알림을 신청에 담을 값으로. 기본 홈페이지는 보낼 알림이 없음
   function wants() {
     var end = one('[name=end]:checked');
     I.web = end ? end.value : '';
