@@ -517,13 +517,14 @@
   if (mk && 'ResizeObserver' in window) (function () {
     var frames = qsa('iframe', mk), name = qs('.mk-name', mk), go = qs('[data-mk-go]', mk), see = qs('[data-mk-see]', mk), wait;
     function draw() {
-      var kind = qs('[name=mk]:checked', mk), k = kind.value, color = qs('[name=mkc]:checked', mk).value, mine = name.value.trim(), shop = k === 'flower' || k === 'tteok';
+      var kind = qs('[name=mk]:checked', mk), k = kind.value, color = qs('[name=mkc]:checked', mk).value, mine = name.value.trim(), plan = mk.dataset.mk || '';
+      var add = plan || k === 'etc' ? 'price' : k === 'flower' || k === 'tteok' ? 'goods' : 'book';  // 소개 홈페이지에는 예약과 주문 칸이 없음
       frames.forEach(function (f) {
         var w = f.contentWindow;
-        if (w && typeof w.render === 'function') { w.render({ name: mine || name.placeholder, trade: k, color: color, concept: 'wide', blocks: ['about', 'photos', shop ? 'goods' : 'book', 'map'] }); f.classList.add('on'); }
+        if (w && typeof w.render === 'function') { w.render({ name: mine || name.placeholder, trade: k, color: color, concept: 'wide', blocks: ['about', 'photos', add, 'map'] }); f.classList.add('on'); }
       });
-      go.href = go.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify({ name: mine, trade: k, color: color }))));
-      see.href = kind.dataset.see; see.textContent = kind.dataset.name + ' ' + see.dataset.say;
+      go.href = go.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify({ name: mine, trade: k, color: color, plan: plan }))));
+      if (see) see.href = kind.dataset.see, see.textContent = kind.dataset.name + ' ' + see.dataset.say;
     }
     function fit() {
       frames.forEach(function (f) { var b = f.parentNode, z = b.clientWidth / f.dataset.w; if (!z) return; f.style.width = f.dataset.w + 'px'; f.style.height = b.clientHeight / z + 'px'; f.style.transform = 'scale(' + z + ')'; });
