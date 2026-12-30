@@ -32,7 +32,8 @@
     bizno: ['biz_no', '사업자등록번호', 'bizno'], mailorder: ['mail_order_no', '통신판매업 신고번호'], bank: ['bank', '은행'],
     holder: ['account_holder', '예금주'], account: ['account_no', '계좌번호', 'account'],
     web: ['domain', '원하는 주소(도메인)'], alarm: ['alerts', '카톡과 문자 알림'] };
-  var used = { booking: said.trade, shop: 'flower' };
+  var used = { booking: 'pension', shop: 'flower' };  // 상품을 바꿀 때 돌아갈 업종
+  used[TRADES[said.trade].plan] = said.trade;
   var photo = '', size = typeof innerWidth === 'number' && innerWidth <= 760 ? 'phone' : 'pc', screen = 'site', spot, painted = '', before = 0, at = 'kind';
   var shown = {}, moving = {};  // 금액 움직임의 마지막 값
   var thumbWait;  // 작은 시안을 잠시 뒤에 다시 그리는 예약
