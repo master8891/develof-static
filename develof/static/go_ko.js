@@ -628,6 +628,10 @@
     if (shared()) return;
     var q = new URLSearchParams(location.search), g = {};
     ['plan', 'trade', 'concept', 'color', 'three', 'term', 'way', 'space', 'page'].forEach(function (k) { if (q.has(k)) g[k] = q.get(k); });
+    // 3D 샘플의 의뢰 링크 - biz 는 샘플의 업종, walk 는 걸어 보는 3D
+    var biz = q.get('biz');
+    if (biz && !g.trade) { g.trade = { hair: 'salon', studio: 'gym', craft: 'etc', workshop: 'etc' }[biz] || biz; g.plan = g.plan || 'booking'; }
+    if (q.get('walk') === '1') g.three = g.three || 'walk';
     if (q.has('store')) g.name = q.get('store');
     if (q.get('card') === '1') g.pay = 'card';
     if (q.get('move') === '1') g.move = true;
@@ -639,7 +643,7 @@
   // 고른 것은 주소에 남김 - 새로고침과 뒤로 가기에 유지. 광고 값 등 다른 항목은 그대로
   function keep(hash) {
     var q = new URLSearchParams(location.search);
-    ['plan', 'way', 'three', 'trade', 'concept', 'color', 'blocks', 'term', 'pay', 'care', 'app', 'photo', 'domain', 'links'].concat(QTY, SWITCHES).forEach(function (k) { q.delete(k); });
+    ['plan', 'way', 'three', 'trade', 'concept', 'color', 'blocks', 'term', 'pay', 'care', 'app', 'photo', 'domain', 'links', 'biz', 'walk'].concat(QTY, SWITCHES).forEach(function (k) { q.delete(k); });
     if (q.has('store')) { if (S.name) q.set('store', S.name); else q.delete('store'); }
     if (known && S.plan) q.set('plan', S.plan);
     if (traded) q.set('trade', S.trade);
