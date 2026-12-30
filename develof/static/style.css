@@ -587,6 +587,7 @@ form.bare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-conte
 .bare .field{margin:0;gap:3px}
 .bare .wide{grid-column:1/-1}
 .bare .check{display:flex;align-items:center;gap:8px;font-size:14px}
+.bare .check:has([type=radio]){min-height:44px;font-size:16px}
 form.bare .btn:not(.big){justify-content:center;align-self:end;height:40px}
 form.bare.cancel{display:flex;gap:6px;padding:0}
 .filters{display:flex;gap:8px}.filters .field{margin:0}.filters .field:last-of-type{flex:1}.filters .chip{flex-shrink:0;align-self:center}
