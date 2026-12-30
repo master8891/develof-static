@@ -132,6 +132,27 @@
   var ad = AD.exec(here) || (from.split('/')[2] === here.split('/')[2] && AD.exec(from));
   if (ad) LS.set('dv_ad', /^(walk|booking|cost)$/.test(ad[1]) ? ad[1] : 'etc');
 
+  // 온 곳 - 처음 들어온 화면에서 기억, 판단 식은 go_ko.js 의 arrived() 와 같음. 광고 주소만 처음 값을 덮고, 로그인 화면에서 돌아온 것은 제외
+  function arrived() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('dv_from')); } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search), ref = from ? new URL(from) : null;
+      var campaign = (q.get('ad') || q.get('utm_campaign') || LS.get('dv_ad') || '').replace(/_/g, '-').slice(0, 40);
+      if (!/^[A-Za-z0-9-]+$/.test(campaign)) campaign = '';
+      var source = campaign || /^(cpc|paid|ad)/i.test(q.get('utm_medium') || '') ? 'ad'
+        : !ref || ref.origin === ACCOUNTS ? ''
+        : ref.host === location.host ? (/^\/(?:[a-z]{2}\/)?space\//.test(ref.pathname) ? 'sample3d' : '')
+        : /(^|\.)(google|naver|daum|bing)\./.test(ref.host) ? 'search' : 'referral';
+      if (source && (source === 'ad' || !saved)) {
+        saved = { source: source, campaign: campaign || null };
+        sessionStorage.setItem('dv_from', JSON.stringify(saved));
+      }
+    } catch (e) {}
+    return saved || { source: 'other', campaign: null };
+  }
+  arrived();
+
   // 바닥글의 사업자 정보 한 줄 - 판매가 열렸을 때만
   var seller = document.getElementById('seller');
   if (seller) fetch('/api/offers').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
@@ -151,7 +172,11 @@
     msg.className = 'msg';
     var phone = /^\+?[\d\s().-]{8,24}$/.test(data.email) && data.email.replace(/\D/g, '').length >= 8;
     if (!data.name || !(phone || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email))) { msg.className = 'msg bad'; msg.textContent = cf.dataset.invalid; return; }
+    var came = arrived();
+    data.source = came.source; data.campaign = came.campaign;
+    var line = '\n출처: ' + came.source + (came.campaign ? ', ' + came.campaign : '');  // 문의함에서 보이도록 내용에도 표시
     var tag = LS.get('dv_ad') ? '\n[광고 소재] ' + LS.get('dv_ad') : '';  // 서버에 소재 칸이 없어 내용 끝 줄로 전달
+    if (data.message.length + line.length + tag.length <= 5000) data.message += line;
     if (data.message.length + tag.length <= 5000) data.message += tag;
     btn.disabled = true;
     fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
