@@ -509,6 +509,9 @@
     sync();
   });
 
+  // 체험하기 단추 - 가게 이름 칸으로 내려가 바로 입력. 휴대폰에서는 자판이 화면을 가려 내려가기만
+  qsa('[data-try]').forEach(function (a) { a.addEventListener('click', function () { if (matchMedia('(hover:hover)').matches) setTimeout(function () { qs('.mk-name').focus({ preventScroll: true }); }); }); });
+
   // 이름과 업종을 고르면 바뀌는 시안 - 화면에 가까워지면 틀을 받고, 고른 값은 제작 의뢰 주소의 # 뒤에 담음
   var mk = qs('[data-mk]');
   if (mk && 'ResizeObserver' in window) (function () {
@@ -622,6 +625,7 @@
       tabs.forEach(function (t, n) { t.setAttribute('aria-current', n === at); t.firstChild.style.setProperty('--p', n < at ? '100%' : '0%'); });
       if (walkNow) walkNow.dataset.walk = tabs[at].dataset.id;
       if (sample) sample.href = tabs[at].dataset.href || '/space/' + tabs[at].dataset.id + '/';
+      if (sample && tabs[at].dataset.go) sample.textContent = tabs[at].dataset.go;
       tick(); sync();
     }
     function tick() {
