@@ -601,8 +601,8 @@
   qsa('.splash,[data-reel]').forEach(function (sp) {
     var all = qsa('.reel video,[data-clips] video', sp), slots = []; all.forEach(function (v) { if ('alt' in v.dataset) slots[slots.length - 1].push(v); else slots.push([v]); });  // 한 차례를 나눠 쓰는 영상은 한 바퀴마다 교대
     var clips = slots.map(function (s) { return s[0]; }), tabs = qsa('.chapters button,[data-tabs] button', sp), hold = qs('.hold', sp), walkNow = qs('.walk-now', sp);
-    var sample = qs('[data-sample]', sp), sides = qsa('[data-side] video', sp), retry = +sp.dataset.reel || 3000;  // 첫 화면의 샘플 단추, 짝이 되는 휴대폰 영상, 못 받은 영상을 넘기는 시간
-    var small = matchMedia('(max-width:600px)').matches, at = 0, seen = true;
+    var points = qsa('[data-points] ul', sp), sample = qs('[data-sample]', sp), retry = +sp.dataset.reel || 3000;  // 장면마다 한 줄, 첫 화면의 샘플 단추, 못 받은 영상을 넘기는 시간
+    var small = matchMedia('(max-width:' + (sp.dataset.narrow || 600) + 'px)').matches, at = 0, seen = true;
     var run = !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData);
     function load(v) { if (v.getAttribute('src')) return; v.poster = small && v.dataset.posterM || v.dataset.poster; feed(v, small && v.dataset.srcM ? 'M' : ''); }
     function mark() { hold.setAttribute('aria-pressed', run); hold.setAttribute('aria-label', run ? '영상 멈춤' : '영상 재생'); }
@@ -610,18 +610,13 @@
       var v = clips[at], on = run && seen && !document.hidden && !qs('.walkbox[open]');
       if (on && v.error) { v.removeAttribute('src'); load(v); }  // 미리 받다가 실패한 영상은 차례가 되면 다시 받고, 또 실패하면 다음으로
       if (on) { var p = v.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { run = false; mark(); } }); } else v.pause();
-      sides.forEach(function (s, n) {  // 차례인 쇼핑몰의 휴대폰 화면만 표시, 휴대폰 폭에서는 그림만
-        s.classList.toggle('on', n === at); if (n === at && !s.poster) s.poster = s.dataset.poster;
-        if (!on || n !== at || innerWidth <= 760) return s.pause();
-        if (!s.getAttribute('src')) feed(s, '');
-        var q = s.play(); if (q) q.catch(function () {});
-      });
     }
     function show(i) {
-      clips[at].pause(); sides.forEach(function (s) { try { s.currentTime = 0; } catch (e) {} }); at = (i + clips.length) % clips.length;
+      clips[at].pause(); at = (i + clips.length) % clips.length;
       var s = slots[at]; if (s.length > 1) { if (s.seen) s.push(s.shift()); s.seen = true; clips[at] = s[0]; tabs[at].dataset.id = s[0].dataset.id; tabs[at].lastChild.textContent = s[0].dataset.name; }
       var v = clips[at]; load(v); try { v.currentTime = 0; } catch (e) {}
       all.forEach(function (c) { c.classList.toggle('on', c === v); });
+      points.forEach(function (u, n) { u.classList.toggle('on', n === at); });
       tabs.forEach(function (t, n) { t.setAttribute('aria-current', n === at); t.firstChild.style.setProperty('--p', n < at ? '100%' : '0%'); });
       if (walkNow) walkNow.dataset.walk = tabs[at].dataset.id;
       if (sample) sample.href = tabs[at].dataset.href || '/space/' + tabs[at].dataset.id + '/';
@@ -631,10 +626,10 @@
     function tick() {
       var v = clips[at], k = v.duration ? v.currentTime / v.duration : 0;
       tabs[at].firstChild.style.setProperty('--p', k * 100 + '%');
+      if (points[at]) { var rows = points[at].children, now = Math.min(rows.length - 1, Math.floor(k * rows.length)); for (var r = 0; r < rows.length; r++) rows[r].classList.toggle('now', r === now); }  // 장면 길이가 모두 같음
       if (k > .5 && run) { var n = clips[(at + 1) % clips.length]; if (!n.getAttribute('src')) { n.preload = 'auto'; load(n); } }
     }
     all.forEach(function (v) { v.addEventListener('ended', function () { if (v === clips[at]) show(at + 1); }); v.addEventListener('error', function () { if (v === clips[at] && run) setTimeout(function () { if (v === clips[at] && run) show(at + 1); }, retry); }); });
-    if (sides.length) addEventListener('resize', sync);
     tabs.forEach(function (t, n) { t.addEventListener('click', function () { show(n); }); });
     hold.addEventListener('click', function () { run = !run; mark(); sync(); });
     document.addEventListener('visibilitychange', sync); document.addEventListener('walkbox', sync);
