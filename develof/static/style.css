@@ -743,6 +743,7 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 .phones .h-phone img{width:100%;margin-bottom:8px}
 .band.pale,.band.pale h2{background:var(--tint);color:var(--ink)}
 .band.pale::before{content:none}
+.band.pale :is(h2,p){text-shadow:none}
 .band.pale .btn.light{background:var(--accent);color:var(--accent-ink)}
 
 section.h-ask{padding:var(--sec) 0}
@@ -1275,6 +1276,8 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) :is(.sk-nums dd,.sk-steps em){l
 .pl .pl-top{padding-top:34px}
 @media (min-width:761px) and (max-width:1100px){.pl .pl-top{padding-block:22px 32px}.pl .pl-soft{padding-top:32px}}
 .pl .pl-top .lead{font-size:17px}
+.pl-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.pl-head>div{flex:1 1 340px;min-width:0}
 .pl .btn{justify-content:center;height:52px;padding:0 28px;border-radius:12px;font-size:16px;font-weight:700}
 .pl-soft{background:var(--tint)}
 html:is([lang=ja],[lang=zh]) :is(body,main *){word-break:normal}  /* 띄어쓰기 없는 글의 줄바꿈 */
@@ -1403,7 +1406,7 @@ html:not([lang=ko]) .pl-won>span:first-child b{font-size:clamp(26px,2.4vw,34px);
   .pl-bars li>span{font-size:15px}
   .pl-sum{flex-wrap:wrap}
   html:not([lang=ko]) .pl-col b{font-size:14px}
-  .pl .pl-sum .btn{width:100%}
+  .pl :is(.pl-head,.pl-sum) .btn{width:100%}
   .pl-care ul{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){

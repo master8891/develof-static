@@ -16,6 +16,11 @@
   function choice(name, value) { return one('[name=' + name + '][value=' + value + ']'); }
   function add(name, words) { one('[data-add=' + name + ']').textContent = words; }
 
+  // 제작 의뢰 주소를 함께 받는 화면 안 단추와 맨 위 메뉴 단추. 채운 단추는 첫 화면 것 하나라 메뉴는 테두리
+  var menu = document.querySelector('.top .btn');
+  menu.classList.add('ghost');
+  var links = all('[data-go]').concat(menu);
+
   // 바뀐 금액은 app.js 의 강조 표시와 함께
   function write(e, words) {
     if (e.textContent && e.textContent !== words && typeof glow === 'function') glow(e);
@@ -56,7 +61,8 @@
     all('[data-later]').forEach(function (e) { e.textContent = monthly ? say.month.replace('{won}', won(month)) : say.upkeep; });
     write(one('[data-sum]'), won(total + year * 2));
     // 신청 화면이 #d= 에서 읽는 이름
-    one('[data-go]').setAttribute('href', say.go + '#d=' + btoa(JSON.stringify({ plan: kind, three: three, pay: card ? 'card' : 'bank', move: move, term: monthly ? 'month' : 'year' })));
+    var to = say.go + '#d=' + btoa(JSON.stringify({ plan: kind, three: three, pay: card ? 'card' : 'bank', move: move, term: monthly ? 'month' : 'year' }));
+    links.forEach(function (a) { a.setAttribute('href', to); });
   }
 
   // /api/offers 의 답. 계산에 필요한 값이 빠진 답은 버리고 빌드 때 값 유지
