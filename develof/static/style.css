@@ -1407,3 +1407,24 @@ html:not([lang=ko]) .pl-won>span:first-child b{font-size:clamp(26px,2.4vw,34px);
   .pl-cmp :is(tbody,thead) th:first-child{width:34%}
   .pl-cmp thead th{font-size:14px;letter-spacing:-.03em}.pl-cmp thead b{font-size:18px}
 }
+
+/* 직접 해 보는 3D 두 가지 - 첫 화면은 낮은 한 줄, 예약 화면은 영상 두 칸 */
+.h-try{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.h-top:has(+.h-tries){padding-bottom:16px}.h-tries{padding-bottom:calc(var(--sec) - 6px)}
+.h-try a{display:flex;align-items:center;gap:16px;min-width:0;padding-right:16px;border-radius:14px;background:var(--tint);color:var(--ink);overflow:hidden}
+.h-try img{flex:none;width:150px;height:76px;object-fit:cover;object-position:70% 60%}
+.h-try b{display:block;font-size:17px;line-height:1.4}
+.h-try small{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.h-try a:hover b{color:var(--accent)}
+.try3d{grid-template-columns:2fr 1fr;gap:20px;align-items:start;margin-top:24px}
+.lit .try3d .shot{--cut:auto}
+.lit .try3d .shot>:is(img,video){height:clamp(200px,20vw,360px)}
+@media (max-width:600px){
+  .h-try{gap:12px}
+  .h-try a{display:block;padding:0}
+  .h-try img{width:100%;height:56px}
+  .h-try span{display:block;padding:5px 10px 7px}
+  .h-try b{font-size:15px}.h-try small{font-size:14px;line-height:1.35}
+  .lit .try3d{grid-template-columns:1fr;gap:18px}
+  .lit .try3d .shot>:is(img,video){height:190px}
+}
