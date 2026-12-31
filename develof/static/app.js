@@ -480,7 +480,7 @@
   var av1 = !!document.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.08"');
   function feed(v, m) {
     var src = v.dataset['src' + m], has = (v.dataset['has' + m] || '').split(' '), full = +v.dataset['full' + m] || 0;
-    var need = Math.max(v.clientWidth, v.clientHeight * (m ? .8 : 1.78)) * Math.min(window.devicePixelRatio || 1, 2);
+    var need = Math.max(v.clientWidth, v.clientHeight * (m ? .8 : v.closest('.h-show') ? 3.67 : 1.78)) * Math.min(window.devicePixelRatio || 1, 2);
     var w = full, kind = '';
     var soft = src.indexOf('/package/') > 0 && !v.closest('[data-clips]') ? .7 : .95;  // 글자가 있는 화면 촬영은 또렷하게, 풍경은 조금 작아도 차이 없음
     [960, 640].forEach(function (n) { if (n >= need * soft && (has.indexOf(n + 'h') >= 0 || (av1 && has.indexOf(n + 'a') >= 0))) w = n; });
