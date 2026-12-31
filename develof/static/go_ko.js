@@ -27,7 +27,8 @@
   var planned = false;
   // 고른 값 - 시안 링크에 담는 것
   var S = { name: '', trade: said.trade, plan: said.plan, concept: 'wide', color: COLOR, three: said.three, pay: 'bank', move: false, links: [],
-    space: 0, goods: 0, page: 0, blocks: BLOCKS.slice(), term: 'year', show: ['tel', 'kakao'], text: {} };
+    space: 0, goods: 0, page: 0, blocks: BLOCKS.slice(), term: 'year', show: ['tel', 'kakao'], text: {},
+    craft: said.craft === '1' };  // 공방 주소나 공방 샘플로 온 '다른 가게' - 업종 칸은 '공방'
   // 가게 정보 - 이 화면의 기억과 신청 요청의 본문에만. 링크, 주소창, 브라우저 보관에서 제외
   var I = {};
   // 화면 칸마다 서버 칸 이름, 서버 오류 글의 칸 이름, 형식
@@ -489,7 +490,7 @@
     one('[data-acc]').hidden = id === 'intro';
     set('[data-biznote]', K[id === 'shop' ? 'biznote.shop' : 'biznote.other']);
     set('[data-accnote]', K[id === 'shop' ? 'accnote.shop' : 'accnote.other']);
-    if (!bizPicked) one('[name=biz]').value = traded ? TRADES[S.trade].biz : '';
+    if (!bizPicked) one('[name=biz]').value = !traded ? '' : S.craft && S.trade === 'etc' ? built.craft : TRADES[S.trade].biz;
   }
 
   // 맨 위 진행 순서와 금액 옆의 무료 항목
@@ -524,6 +525,7 @@
     tidy();
     var p = picked(), s = p.sums, id = p.id, open = sale === 'open', buy = buying(), x = id ? item() : null;
     options();
+    set('[data-head]', id ? fill(K['h.plan'], { name: text.plan[id] }) : K.h);
     one('[data-wait]').hidden = one('[data-barwait]').hidden = known;
     if (!known) ['[data-wait]', '[data-barwait]'].forEach(function (q) { set(q, K[traded ? 'plan.wait' : 'price.wait']); });
     ['[data-priced]', '[data-dues]', '[data-vat]', '[data-more]'].forEach(function (q) { one(q).hidden = !known; });
@@ -605,6 +607,7 @@
     if (Array.isArray(g.links)) S.links = LINKS.filter(function (k) { return g.links.indexOf(k) >= 0; });
     if (g.term === 'month') S.term = 'month';
     if (g.way === 'buy') way = 'buy';
+    if (typeof g.craft === 'boolean') S.craft = g.craft;
     QTY.forEach(function (k) { S[k] = extra(k, (+g[k] || 0) * (k === 'goods' ? price.qty.goods.step : 1)); });
     function only(list, ok) { return list.filter(function (x, i) { return ok.indexOf(x) >= 0 && list.indexOf(x) === i; }); }
     if (Array.isArray(g.show)) S.show = only(g.show, CALLS);
@@ -631,6 +634,7 @@
     // 3D 샘플의 의뢰 링크 - biz 는 샘플의 업종, walk 는 걸어 보는 3D
     var biz = q.get('biz');
     if (biz && !g.trade) { g.trade = { hair: 'salon', studio: 'gym', craft: 'etc', workshop: 'etc' }[biz] || biz; g.plan = g.plan || 'booking'; }
+    if (g.trade) g.craft = g.trade === 'etc' && (biz === 'craft' || biz === 'workshop');
     if (q.get('walk') === '1') g.three = g.three || 'walk';
     if (q.has('store')) g.name = q.get('store');
     if (q.get('card') === '1') g.pay = 'card';
@@ -647,6 +651,7 @@
     if (q.has('store')) { if (S.name) q.set('store', S.name); else q.delete('store'); }
     if (known && S.plan) q.set('plan', S.plan);
     if (traded) q.set('trade', S.trade);
+    if (S.craft && S.trade === 'etc') q.set('biz', 'craft');
     if (S.concept !== 'wide') q.set('concept', S.concept);
     if (S.color !== COLOR) q.set('color', S.color);
     if (S.blocks.join() !== BLOCKS.join()) q.set('blocks', S.blocks.join());
@@ -663,7 +668,7 @@
   // 시안 링크 - 고른 값만. 가게 정보, 사람 이름과 전화, 사진은 제외
   function link() {
     var o = {};
-    ['name', 'trade', 'plan', 'concept', 'color', 'three', 'pay', 'move', 'links', 'space', 'page', 'blocks', 'term', 'show', 'text'].forEach(function (k) { o[k] = S[k]; });
+    ['name', 'trade', 'plan', 'concept', 'color', 'three', 'pay', 'move', 'links', 'space', 'page', 'blocks', 'term', 'show', 'text', 'craft'].forEach(function (k) { o[k] = S[k]; });
     o.goods = S.goods / price.qty.goods.step;
     if (!traded) o.trade = '';  // 예시 업종은 고른 값이 아니라서 링크에서 제외
     if (!known) o.plan = '';
@@ -961,7 +966,7 @@
     var t = e && e.target, name = t && t.name;
     if (name === 'plan') { S.plan = t.value; known = planned = true; set('[data-planwhy]', ''); redo(NEED[t.value] || 'hero'); }
     else if (name === 'three') { S.three = t.value; redo(t.value === 'none' ? undefined : 'three'); }
-    else if (name === 'trade') { trade(t.value); bizPicked = false; set('[data-tradewhy]', ''); set('[data-planwhy]', ''); redo('hero'); }
+    else if (name === 'trade') { trade(t.value); S.craft = bizPicked = false;set('[data-tradewhy]', ''); set('[data-planwhy]', ''); redo('hero'); }
     else if (name === 'concept') { S.concept = t.value; redo('hero'); }
     else if (name === 'tone') { S.color = t.value; redo(); }
     else if (name === 'pay') { S.pay = t.value; redo('goods'); }
