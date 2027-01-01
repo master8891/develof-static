@@ -1033,6 +1033,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .pk-pair .prices .srow>.tiers:not(.one) div{justify-content:start}.pk-pair .prices .srow>.tiers:not(.one) strong{justify-self:start}
 .pk-pair .prices .srow>.btn,.pk-pair .prices .srow>b{grid-column:2!important;grid-row:1!important}
 .h-sec:has(.h-pair)+.h-sec.h-tint{padding-top:var(--sec)}
+.tp+.gv{padding-top:var(--sec);background:var(--tint)}  /* 눌러 보는 휴대폰 다음의 금액 칸, 위아래 흰 구역과 구분 */
 .feecalc .fees .sum{display:block;border:0;padding:0 0 14px}
 .feecalc .fees .sum dt{font-size:17px}.feecalc .fees .sum dd{margin:0;font-size:clamp(44px,4.4vw,68px);line-height:1.15;letter-spacing:-.04em}
 .band.pk-end,.band.pk-end h2{background:none}
