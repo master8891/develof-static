@@ -1162,20 +1162,23 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-why~.h-tint .h-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
 }
 @media (max-width:760px){
-  .h-top:has(+.h-why){padding-bottom:8px}.h-top:has(+.h-why) .h-pcs{aspect-ratio:16/9}
-  .h-top:has(+.h-why) .h-say{padding:8px 20px 4px}.h-top:has(+.h-why) .h-pts{margin:2px 0 8px}.h-top:has(+.h-why) .h-pts li{padding-block:0;line-height:1.3}
-  .h-why .wrap{gap:18px}.diff :is(th,td){padding-block:2px}
-  .h-why~.h-tint .h-cost li a:not(.btn){padding:4px 0}.h-why~.h-tint .h-end{gap:6px;margin-top:4px}.run dl{gap:4px;margin-block:8px 10px}.run dl>div:nth-child(2){grid-template-columns:minmax(0,1fr) auto}
-  .run dd i{height:28px}.run dd,.run dd b:first-child{min-height:30px;line-height:32px}
-  .h-why~#try .wrap{gap:10px}.h-why~#try .mk-top p{margin:2px 0 8px}.h-why~#try .mk-name{height:48px}
-  .h-why~#try .mk-view{height:52vw}.h-why~#try .mk-ph{width:25vw}
-  .h-why~#try legend{margin-bottom:8px}.h-why~#try .mk-kinds{gap:6px 10px}.h-why~#try .mk-kinds label>span:not(small){height:44px;margin-bottom:2px}
-  .h-why~#try .mk-kinds .etc>span{height:62px;margin:0}
-  .h-why~#try .mk-more{gap:12px 24px}.h-why~#try .mk-acts{gap:4px 12px}.h-why~#try .mk-acts .btn{width:auto;padding:0 14px}
-  .h-why~#work .h-made{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.h-why~#work .h-made a:first-child{grid-column:1/3}
-  .h-why~#work .h-made .h-pic{height:88px}.h-why~#work .h-made h3{margin-top:6px;font-size:15px}.h-why~#work .h-made p{font-size:14px;line-height:1.4}
-  .h-why~.h-tint .h-pair{gap:16px}
-  .h-why~.h-tint .soon{padding-top:12px;gap:6px}.h-why~.h-tint .soon ul{display:contents}.h-why~.h-tint .soon li{padding:2px 8px;font-size:14px}
+  .h-top:has(+.h-why){padding-bottom:4px}.h-top:has(+.h-why) .h-pcs{aspect-ratio:2/1}
+  .h-top:has(+.h-why) .h-say{padding:8px 20px 0}.h-top:has(+.h-why) .h-say h1{line-height:1.25}.h-top:has(+.h-why) .h-pts{margin:2px 0 8px}.h-top:has(+.h-why) .h-pts li{padding-block:0;line-height:1.25}.h-top:has(+.h-why) .h-go .btn{height:44px}
+  .h-why,.h-why~.h-sec{padding-block:24px}.h-why~.h-sec .btn:not(.small){height:44px}
+  .h-why .wrap{gap:14px}.diff :is(th,td){padding-block:1px}.h-why .diff table{margin-top:6px;line-height:1.3}.h-why :is(.run,.diff)>p{margin-top:6px;line-height:1.4}
+  .h-why~.h-tint .h-cost li a:not(.btn){padding:4px 0}.h-why~.h-tint .h-cost li :is(h3,.was){line-height:1.35}.h-why~.h-tint .h-end{gap:6px;margin-top:4px}.h-why~.h-tint .h-end p{line-height:1.4}.run dl{gap:4px;margin-block:6px 8px}.run dl>div:nth-child(2){grid-template-columns:minmax(0,1fr) auto}
+  .run dd i{height:24px}.run dd,.run dd b:first-child{min-height:26px;line-height:28px}.h-why .run li :is(span,b){line-height:1.3}
+  .h-why~#try .wrap{gap:8px}.h-why~#try .mk-top p{margin:2px 0 8px}.h-why~#try .mk-name{height:48px}
+  .h-why~#try .mk-view{height:44vw}.h-why~#try .mk-ph{width:21vw}
+  .h-why~#try legend{margin-bottom:6px}.h-why~#try .mk-kinds{gap:6px 10px}.h-why~#try .mk-kinds label>span:not(small){height:40px;margin-bottom:2px}
+  .h-why~#try .mk-kinds .etc>span{height:58px;margin:0}
+  .h-why~#try .mk-more{gap:8px 24px}.h-why~#try .mk-acts{gap:4px 12px}.h-why~#try .mk-acts .btn{width:auto;padding:0 14px}
+  .h-why~#work .h-made{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.h-why~#work .h-made a:first-child{grid-column:1/3}
+  .h-why~#work .h-made .h-pic{height:76px}.h-why~#work .h-made h3{margin-top:4px;font-size:15px}.h-why~#work .h-made p{font-size:14px;line-height:1.35}
+  .h-why~.h-tint .h-pair{gap:14px}
+  .h-why~.h-tint .h-steps li{padding:0 0 4px 32px;line-height:20px}.h-why~.h-tint .h-steps li :is(b,span){line-height:20px}.h-why~.h-tint .h-steps li::before{width:22px;height:22px;line-height:22px}.h-why~.h-tint .h-steps li:not(:last-child)::after{inset-inline-start:10px;top:23px;bottom:1px}
+  .h-why~.h-tint .soon{padding-top:8px;gap:4px 6px}.h-why~.h-tint .soon ul{display:contents}.h-why~.h-tint .soon li{padding:2px 8px;font-size:14px}
+  footer{padding:14px 0 12px}footer .cols{gap:0}footer .about p{line-height:1.4}footer .rights{margin-top:2px}
 }
 
 .climbed{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}.climbed[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.climbed[hidden]{display:none}@media (max-width:600px){.climbed:not([hidden])~.search{flex:1 1 100%}}
