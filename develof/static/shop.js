@@ -40,7 +40,7 @@
       buttons[1].disabled = count[k] >= sale[k + '_top'];
     });
     // 신청 화면이 #d= 에서 읽는 이름, goods 는 묶음 수
-    var href = say.go + '#d=' + btoa(JSON.stringify({ plan: 'shop', trade: 'flower', pay: card ? 'card' : 'bank', goods: bundles, page: count.page, move: move }));
+    var href = say.go + '#d=' + btoa(JSON.stringify({ plan: 'shop', pay: card ? 'card' : 'bank', goods: bundles, page: count.page, move: move }));
     all('[data-sk-go]').forEach(function (a) { a.setAttribute('href', href); });
   }
   all('[data-q]').forEach(function (box) {
