@@ -588,7 +588,7 @@ h1.big{font-size:clamp(34px,5vw,56px);margin-bottom:12px}
 .srow.item small,.shoprow small{display:block;color:var(--muted);font-size:12.5px}
 .srow.item b,.shoprow .name{font-weight:650}
 .srow.item .field{margin:0}
-.srow.item small.pre{white-space:pre-line}
+.srow.item small.pre{white-space:pre-line;overflow-wrap:anywhere}
 .srow.item small.late{color:var(--late)}
 .fold summary{cursor:pointer;padding:8px 0;color:var(--accent);font-size:14px;font-weight:600}
 
