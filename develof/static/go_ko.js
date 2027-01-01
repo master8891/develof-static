@@ -593,7 +593,8 @@
     paint();
   }
 
-  function trade(k) { S.trade = k; S.plan = TRADES[k].plan || (planned ? S.plan : ''); known = !!S.plan; traded = true; }
+  // 기본 홈페이지는 모든 업종의 상품이라 업종을 눌러도 유지
+  function trade(k) { S.trade = k; S.plan = S.plan === 'intro' ? 'intro' : TRADES[k].plan || (planned ? S.plan : ''); known = !!S.plan; traded = true; }
   // 링크와 주소의 값은 남이 만든 값이라 아는 값만 받음. 수량 goods 는 묶음 수
   function take(g) {
     if (LOOKS.trades.indexOf(g.trade) >= 0) trade(g.trade);
@@ -738,13 +739,18 @@
 
   function say(kind, words) { var m = one('.send-msg'); m.className = 'msg send-msg' + (kind ? ' ' + kind : ''); m.textContent = words; }
   function plain(words) { return words.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, ''); }  // 적은 말의 띄어쓰기와 문장 부호 제외
+  // 아이디나 https 없는 주소로 적은 인스타그램은 보낼 값만 주소로 맞춤
+  function profile(value) {
+    var m = /^(?:www\.)?instagram\.com\/(\w.*)$/i.exec(value) || /^@?(\w[\w.]*)$/.exec(value);
+    return m ? 'https://instagram.com/' + m[1] : value;
+  }
   // 신청에 담는 가게 정보 - 화면에 보이는 칸의 적은 값과 고른 업종의 고친 글
   function shopInfo() {
     var out = {}, texts = {};
     Object.keys(SHOP).forEach(function (k) {
       var off = (CALLS.indexOf(k) >= 0 && S.show.indexOf(k) < 0) || (k === 'mailorder' && S.plan !== 'shop')
         || (S.plan === 'intro' && (k === 'bank' || k === 'holder' || k === 'account'));
-      if (I[k] && !off) out[SHOP[k][0]] = I[k];
+      if (I[k] && !off) out[SHOP[k][0]] = k === 'insta' ? profile(I[k]) : I[k];
     });
     Object.keys(S.text).forEach(function (key) { if (key.split('/')[0] === S.trade) texts[key] = S.text[key]; });
     if (Object.keys(texts).length) out.texts = texts;
