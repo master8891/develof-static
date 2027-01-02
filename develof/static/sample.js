@@ -5,6 +5,17 @@ const P=n=>FILES[`${n}.webp`];
 const CONCEPTS=['wide','calm','bold','night'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 가게 이름으로 만든 글자 로고 셋(굵은 글자, 첫 글자 도장, 테두리). 바깥 화면의 고르는 칸도 같은 함수 사용, 모르는 모양은 이름 글자
+function logoSvg(name,kind){
+  const size={bold:30,seal:23,line:20}[kind];
+  if(!size||!name) return esc(name);
+  const wide=Array.from(name).reduce((n,c)=>n+(c>'\u2e7f'?1:c===' '?.3:.64),0)*size;
+  const word=(x,weight)=>`<text x="${x}" y="${20+size*.36}" font-size="${size}" font-weight="${weight}" textLength="${wide}" lengthAdjust="spacingAndGlyphs">${esc(name)}</text>`;
+  const [w,body]=kind==='bold'?[wide,word(0,900)]
+    :kind==='seal'?[wide+50,`<rect class="seal" width="40" height="40" rx="11"/><text class="mark" x="20" y="28" font-size="23" font-weight="800" text-anchor="middle">${esc(Array.from(name)[0])}</text>${word(50,700)}`]
+    :[wide+34,`<rect x="1" y="1" width="${wide+32}" height="38" fill="none" stroke="currentColor" stroke-width="1.5"/>${word(17,400)}`];
+  return `<svg class="logo" viewBox="0 0 ${w} 40" width="${w}" height="40" role="img" aria-label="${esc(name)}" fill="currentColor">${body}</svg>`;
+}
 const img=(n,own)=>{const [f,at]=n.split('@'), src=own?esc(own):P(f);return src?`<img src="${src}" alt=""${at?` style="object-position:${at}"`:''}>`:''}; // 없는 사진은 빈 칸
 const day=(at,as)=>at.toLocaleDateString(LANG,{...as,calendar:'gregory'});
 // 눌러서 고치는 글. 이름은 title, sub, about, faq0~3, price00, goods00 모양이고 바깥의 typed(이름, 값, 보기 글)로 전달
@@ -78,7 +89,7 @@ function render(given,focus){
   const call=s.edit?(s.call||[]).map(x=>`<span>${esc(x)}</span>`).join(''):'';
   b.classList.toggle('has-fab',!!call);
   const y=scrollY; b.querySelector('#site')?.remove();
-  b.insertAdjacentHTML('beforeend',`<div id="site"><header><div class="w"><b>${esc(s.name)}</b>${nav.map(n=>`<span>${n}</span>`).join('')}</div></header><section class="hero" data-b="hero">${top}</section>${s.blocks.map((id,i)=>`<section class="${id}${had&&!had.includes(id)?' new':''}" data-b="${id}">${B[id](t,s)}${s.edit?ctl(id,i):''}</section>`).join('')}<footer><div class="w"><b>${esc(s.name)}</b>${info?`<dl>${info}</dl>`:`<br>${UI.foot}`}</div></footer>${call?`<div class="fab">${call}</div>`:''}</div>`);
+  b.insertAdjacentHTML('beforeend',`<div id="site"><header><div class="w"><b>${logoSvg(s.name,s.logo)}</b>${nav.map(n=>`<span>${n}</span>`).join('')}</div></header><section class="hero" data-b="hero">${top}</section>${s.blocks.map((id,i)=>`<section class="${id}${had&&!had.includes(id)?' new':''}" data-b="${id}">${B[id](t,s)}${s.edit?ctl(id,i):''}</section>`).join('')}<footer><div class="w"><b>${esc(s.name)}</b>${info?`<dl>${info}</dl>`:`<br>${UI.foot}`}</div></footer>${call?`<div class="fab">${call}</div>`:''}</div>`);
   scrollTo({top:y,behavior:'instant'});
   had=s.edit?[...s.blocks]:null;
   // 바깥 화면은 두고 시안만 움직임

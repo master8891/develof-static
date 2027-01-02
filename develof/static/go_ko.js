@@ -26,7 +26,8 @@
   // 상품을 손님이나 주소가 직접 골랐는지 - 업종에 딸려 온 상품은 '다른 가게'로 바꾸면 다시 물음
   var planned = false;
   // 고른 값 - 시안 링크에 담는 것
-  var S = { name: '', trade: said.trade, plan: said.plan, concept: 'wide', color: COLOR, three: said.three, pay: 'bank', move: false, links: [],
+  var LOGOS = { bold: '굵은 글자', seal: '첫 글자 도장', line: '테두리 글자' };  // 첫 화면에서 고른 로고 시안. 이름은 문의 글용
+  var S = { name: '', logo: '', trade: said.trade, plan: said.plan, concept: 'wide', color: COLOR, three: said.three, pay: 'bank', move: false, links: [],
     space: 0, goods: 0, page: 0, blocks: BLOCKS.slice(), term: 'year', show: ['tel', 'kakao'], text: {},
     craft: said.craft === '1' };  // 공방 주소나 공방 샘플로 온 '다른 가게' - 업종 칸은 '공방'
   // 가게 정보 - 이 화면의 기억과 신청 요청의 본문에만. 링크, 주소창, 브라우저 보관에서 제외
@@ -206,7 +207,7 @@
   function state(more) {
     var words = {};
     Object.keys(S.text).forEach(function (key) { var m = key.split('/'); if (m[0] === S.trade) words[m[1]] = S.text[key]; });
-    var s ={ name: S.name || text.ourshop, trade: S.trade, concept: S.concept, color: S.color, three: S.three,
+    var s ={ name: S.name || text.ourshop, logo: S.logo, trade: S.trade, concept: S.concept, color: S.color, three: S.three,
       pay: S.pay, page: S.page, blocks: S.blocks, photo: photo, edit: true, text: words };
     for (var k in more) s[k] = more[k];
     return s;
@@ -418,9 +419,10 @@
   // 사업자등록번호를 지금 넣는지 - 서버가 그 구분에서 받는 때만 고를 수 있음
   function bizNow() {
     var kind = val('owner_kind');
-    var can = owners.some(function (o) { return (!kind || o.id === kind) && (o.fields || []).some(function (f) { return f.key === 'biz_no'; }); });
+    var can = owners.some(function (o) { return o.id === kind && (o.fields || []).some(function (f) { return f.key === 'biz_no'; }); });
     if (!can) one('[name=info_when][value=later]').checked = true;
     var now = can && one('[name=info_when][value=now]').checked;
+    one('[data-whenbiz]').hidden = !buying() || !can;  // 사업자 구분을 고르기 전과 개인에게는 고를 것이 없음
     one('[data-now]').hidden = !can;
     one('[data-bizno]').hidden = !now;
     return now;
@@ -577,6 +579,7 @@
     apply.className = open ? 'btn ghost' : 'btn';
     all('[data-way]').forEach(function (e) { e.ariaDisabled = String(!ready()); });
     one('[data-order]').ariaDisabled = String(!ready());  // 아래 막대의 단추
+    one('[data-quickbuy]').hidden = !open;  // 좁은 화면 제목 줄의 주문 - 묶음을 다 넘기지 않고 주문 화면으로
     one('[data-barbuy]').hidden = !open;
     one('[data-barapply]').hidden = open;
     all('[data-state]').forEach(function (e) { e.hidden = open || sale === 'closed' || !known; });
@@ -604,6 +607,7 @@
     if (THREE.indexOf(g.three) >= 0) S.three = g.three;
     if (/^#[0-9a-f]{6}$/i.test(g.color)) S.color = g.color;
     if (typeof g.name === 'string') S.name = cut(g.name);
+    if (Object.keys(LOGOS).indexOf(g.logo) >= 0) S.logo = g.logo;
     if (g.pay === 'card') S.pay = 'card';
     if (g.move) S.move = true;
     if (Array.isArray(g.links)) S.links = LINKS.filter(function (k) { return g.links.indexOf(k) >= 0; });
@@ -632,7 +636,7 @@
   function restore() {
     if (shared()) return;
     var q = new URLSearchParams(location.search), g = {};
-    ['plan', 'trade', 'concept', 'color', 'three', 'term', 'way', 'space', 'page'].forEach(function (k) { if (q.has(k)) g[k] = q.get(k); });
+    ['plan', 'trade', 'concept', 'color', 'logo', 'three', 'term', 'way', 'space', 'page'].forEach(function (k) { if (q.has(k)) g[k] = q.get(k); });
     // 3D 샘플의 의뢰 링크 - biz 는 샘플의 업종, walk 는 걸어 보는 3D
     var biz = q.get('biz');
     if (biz && !g.trade) { g.trade = { hair: 'salon', studio: 'gym', craft: 'etc', workshop: 'etc' }[biz] || biz; g.plan = g.plan || 'booking'; }
@@ -649,13 +653,14 @@
   // 고른 것은 주소에 남김 - 새로고침과 뒤로 가기에 유지. 광고 값 등 다른 항목은 그대로
   function keep(hash) {
     var q = new URLSearchParams(location.search);
-    ['plan', 'way', 'three', 'trade', 'concept', 'color', 'blocks', 'term', 'pay', 'care', 'app', 'photo', 'domain', 'links', 'biz', 'walk'].concat(QTY, SWITCHES).forEach(function (k) { q.delete(k); });
+    ['plan', 'way', 'three', 'trade', 'concept', 'color', 'logo', 'blocks', 'term', 'pay', 'care', 'app', 'photo', 'domain', 'links', 'biz', 'walk'].concat(QTY, SWITCHES).forEach(function (k) { q.delete(k); });
     if (q.has('store')) { if (S.name) q.set('store', S.name); else q.delete('store'); }
     if (known && S.plan) q.set('plan', S.plan);
     if (traded) q.set('trade', S.trade);
     if (S.craft && S.trade === 'etc') q.set('biz', 'craft');
     if (S.concept !== 'wide') q.set('concept', S.concept);
     if (S.color !== COLOR) q.set('color', S.color);
+    if (S.logo) q.set('logo', S.logo);
     if (S.blocks.join() !== BLOCKS.join()) q.set('blocks', S.blocks.join());
     q.set('three', S.three);
     QTY.forEach(function (k) { if (S[k]) q.set(k, S[k]); });
@@ -670,7 +675,7 @@
   // 시안 링크 - 고른 값만. 가게 정보, 사람 이름과 전화, 사진은 제외
   function link() {
     var o = {};
-    ['name', 'trade', 'plan', 'concept', 'color', 'three', 'pay', 'move', 'links', 'space', 'page', 'blocks', 'term', 'show', 'text', 'craft'].forEach(function (k) { o[k] = S[k]; });
+    ['name', 'logo', 'trade', 'plan', 'concept', 'color', 'three', 'pay', 'move', 'links', 'space', 'page', 'blocks', 'term', 'show', 'text', 'craft'].forEach(function (k) { o[k] = S[k]; });
     o.goods = S.goods / price.qty.goods.step;
     if (!traded) o.trade = '';  // 예시 업종은 고른 값이 아니라서 링크에서 제외
     if (!known) o.plan = '';
@@ -836,7 +841,7 @@
       '옵션: ' + (w.names.join(', ') || nothing), '추가 수량: ' + (w.added.join(', ') || nothing), '처음 한 번: ' + koWon(p.sums.total),
       '2년 차부터 유지보수비: ' + (w.later || nothing), '업종: ' + (biz || nothing), '쓰는 주소: ' + (site || nothing),
       '바라는 점: ' + (val('wish').replace(/\s+/g, ' ') || nothing),
-      '시안: ' + [w.trade[S.trade], w.concept[S.concept], S.color].join(', '),
+      '시안: ' + [w.trade[S.trade], w.concept[S.concept], S.color].concat(S.logo ? '로고 ' + LOGOS[S.logo] : []).join(', '),
       '내용 순서: ' + (S.blocks.map(function (x) { return w.block[x]; }).join(', ') || nothing)].concat(edits());
     var message = compose(body, ['출처: ' + from.source + (from.campaign ? ', ' + from.campaign : ''), '개인정보 동의: ' + said.ver]
       .concat(ad ? ['[광고 소재] ' + ad.slice(0, 200)] : []));
@@ -1046,8 +1051,9 @@
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') bill(false); });
   addEventListener('pointerdown', function (e) { if (e.target.closest && !e.target.closest('[data-bill],.gk-bar')) bill(false); });
-  ['buy', 'apply'].forEach(function (w) {
-    one('[data-way="' + w + '"]').addEventListener('click', function (e) {
+  [['[data-way="buy"]', 'buy'], ['[data-way="apply"]', 'apply'], ['[data-quickbuy]', 'buy']].forEach(function (x) {
+    var w = x[1];
+    one(x[0]).addEventListener('click', function (e) {
       if (!ready()) { e.preventDefault(); return; }
       if (!traded || !S.plan) { e.preventDefault(); ask(); paint(); return; }
       way = w; say('', ''); bill(false); keep(); draw();

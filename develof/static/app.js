@@ -316,7 +316,7 @@
   // ── 신청과 구독 화면(/clients/) - 관리자에게만 자료 요청 ──
   var board = document.getElementById('board');
   if (board) ready.then(function () {
-    if (auth.user && /admin/.test(auth.user.role || '')) window.clientsBoard(board, auth.fetch);
+    if (auth.user && /admin/.test(auth.user.role || '')) window.clientsBoard(board, auth.fetch, auth.user);
     else if (auth.user) qs('.denied', board).hidden = false;
   });
 
@@ -520,11 +520,15 @@
     function draw() {
       var kind = qs('[name=mk]:checked', mk), k = kind.value, color = qs('[name=mkc]:checked', mk).value, mine = name.value.trim(), plan = mk.dataset.mk || '';
       var add = plan || k === 'etc' ? 'price' : k === 'flower' || k === 'tteok' ? 'goods' : 'book';  // 기본 홈페이지에는 예약과 주문 칸이 없음
+      var picked = qs('[name=mkl]:checked', mk), logo = picked ? picked.value : undefined;  // 고르기 전에는 주소에서 제외
+      mk.style.setProperty('--pt', color);
       frames.forEach(function (f) {
         var w = f.contentWindow;
-        if (w && typeof w.render === 'function') { w.render({ name: mine || name.placeholder, trade: k, color: color, concept: 'wide', blocks: ['about', 'photos', add, 'map'] }); f.classList.add('on'); }
+        if (!w || typeof w.render !== 'function') return;
+        w.render({ name: mine || name.placeholder, trade: k, color: color, logo: logo, concept: 'wide', blocks: ['about', 'photos', add, 'map'] }); f.classList.add('on');
+        if (typeof w.logoSvg === 'function') qsa('[name=mkl]', mk).forEach(function (r) { r.nextElementSibling.innerHTML = w.logoSvg(mine || name.placeholder, r.value); });
       });
-      go.href = go.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify({ name: mine, trade: k, color: color, plan: plan }))));
+      go.href = go.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify({ name: mine, trade: k, color: color, plan: plan, logo: logo }))));
       if (see) see.href = kind.dataset.see, see.textContent = kind.dataset.name + ' ' + see.dataset.say;
     }
     function fit() {
@@ -535,6 +539,20 @@
     new ResizeObserver(fit).observe(qs('.mk-view', mk));
     new IntersectionObserver(function (es, me) { if (!es.some(function (e) { return e.isIntersecting; })) return; me.disconnect(); frames.forEach(function (f) { f.src = f.dataset.src; }); }, { rootMargin: '500px' }).observe(mk);
     fit(); draw();
+    // 시안 주소 복사 - 가게 이름이 없으면 입력 칸으로, 복사를 막은 브라우저는 주소를 창에 표시
+    var copy = qs('[data-mk-copy]', mk), back;
+    copy.addEventListener('click', function () {
+      if (!name.value.trim()) return name.focus();
+      draw();
+      Promise.resolve().then(function () { return navigator.clipboard.writeText(go.href); }).then(function () {
+        copy.textContent = copy.dataset.done; clearTimeout(back); back = setTimeout(function () { copy.textContent = copy.dataset.say; }, 2000);
+      }, function () { prompt(copy.dataset.say, go.href); });
+    });
+    // 맨 위 가게 이름 칸 - 단추나 엔터로 시안 칸에 옮겨 적음
+    var top = qs('.h-name'), start = qs('.h-go [data-try]');
+    if (!top) return;
+    start.addEventListener('click', function () { if (top.value.trim()) { name.value = top.value; draw(); } });
+    top.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); top.blur(); start.click(); } });
   })();
 
   // /package/ 손님 화면과 사장님 화면 눌러 보기 - 가까워지면 받고, 업종을 고르면 두 화면 교체
