@@ -860,7 +860,7 @@ section.h-ask{padding:var(--sec) 0}
   .h-say,.h-line{position:relative;z-index:1;width:clamp(330px,34vw,600px);margin-inline-start:clamp(26px,2.6vw,52px)}
   .h-say{margin-top:clamp(24px,2.3vw,46px);text-shadow:0 1px 12px rgb(8 36 26/.5)}
   .h-say strong{color:#A6E9C9}.h-go{text-shadow:none}
-  .h-pts{margin:10px 0 16px}.h-pts li{grid-area:1/1;padding:0;color:#fff;opacity:0;transition:opacity .3s}.h-pts ul{display:grid}.h-pts li::before{content:none}.h-pts .now{color:#fff;opacity:1}
+  .h-pts{margin:10px 0 16px}.h-pts li{grid-area:1/1;padding:0;color:#fff;opacity:0;transition:none}.h-pts ul{display:grid}.h-pts li::before{content:none}.h-pts .now{color:#fff;opacity:1;transition:opacity .3s}
   .h-pts small{background:rgb(255 255 255/.22);color:#fff}
   .h-line{margin-bottom:10px}.h-line .hold{width:30px;margin-inline-start:-8px}.h-line .hold::before{background:#fff}
   .h-tabs{gap:14px}.h-tabs button{padding:0 0 4px;color:rgb(255 255 255/.86)}.h-tabs b{font-size:15px;text-shadow:0 1px 8px rgb(8 36 26/.7)}
@@ -1055,56 +1055,37 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .h-cost li p{grid-column:1;font-size:15px;color:var(--muted)}.h-cost li a>p:not(.was){font-size:16px;color:var(--ink)}
 .h-cost li b{grid-column:2;grid-row:1;justify-self:end;line-height:1.3;font-size:23px;letter-spacing:-.03em;white-space:nowrap}
 .h-end{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:12px;font-size:15px;color:var(--muted)}
-/* 만든 뒤에 챙길 일. 왼쪽은 1년 내역, 오른쪽은 3년 합계 */
+/* 업무 구분과 막대 두 쌍 */
 .h-why{scroll-margin-top:90px}
 .h-why h2{margin:0;font-size:clamp(22px,1.55vw,28px);line-height:1.3;letter-spacing:-.04em}.h-why h2 strong{font-weight:inherit;color:var(--accent)}
 .h-why h2 br{display:none}.h-why h2 strong::before{content:" "}
-.h-why .wrap>p{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
-.run{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px clamp(36px,3.6vw,76px);margin-top:12px}
-.run table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.35}
-.run :is(th,td){padding:9px 0;text-align:start;font-size:16px;font-weight:600}
-.run thead :is(th,td){font-size:14px;color:var(--muted);white-space:nowrap}
-.run tbody th{width:22%;font-weight:700}
-.run .them{width:34%}.run .them i{display:inline-block;width:calc(38%*var(--v));min-width:3px;height:14px;margin-inline-end:10px;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,var(--bg));vertical-align:-1px}
-.run .them b{font-weight:700}.run .them small{margin-inline-start:8px;font-size:14px;font-weight:500;color:var(--muted)}
-.run .of{width:15%;font-weight:500;color:var(--muted)}.run .of span{display:none}
-.run td.us,.run thead th:last-child{padding-inline:20px;background:var(--accent-soft);color:var(--accent);font-weight:700}
-.run thead th:last-child{font-size:16px;border-radius:12px 12px 0 0}.run tfoot td.us{border-radius:0 0 12px 12px}
-.run tfoot :is(th,td){border-top:2px solid var(--ink);font-weight:800}.run tfoot td.us{border-color:var(--accent)}
-.run tfoot b{font-size:clamp(20px,1.45vw,26px);font-weight:800;letter-spacing:-.03em}.run tfoot small{margin-inline-start:10px;font-size:14px;font-weight:600}
-.years{display:flex;flex-direction:column}
-.years h3{font-size:clamp(18px,1.2vw,21px);letter-spacing:-.03em}
-.years p{display:flex;gap:16px;margin:6px 0 0;font-size:14px;color:var(--muted)}.years p span::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}.years p .us::before{background:var(--accent)}
-.years ol{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;min-height:200px;margin:0;padding:0;list-style:none}
-.years li{display:flex;flex-direction:column;text-align:center;font-size:15px;font-weight:700}
-.years li div{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end;margin-bottom:6px;padding-top:28px;border-bottom:1px solid var(--ink)}
-.years i{position:relative;display:block;height:calc(100%*var(--v));border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--ink) 45%,var(--bg));font-style:normal}
-.years i.us{background:var(--accent)}
-.years i b{position:absolute;inset:auto -14px 100%;padding-bottom:4px;font-size:14px;line-height:1.3;letter-spacing:-.03em;white-space:nowrap}.years i.us b{color:var(--accent);font-size:16px}
-@media (max-width:1100px){.run{grid-template-columns:minmax(0,1fr)}.years ol{min-height:150px}}
+.h-why .wrap>p{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.brief{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(40px,5vw,110px);margin-top:14px}
+.brief dl{display:grid;align-content:space-between;gap:14px;margin:0}.brief dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;line-height:1.5}
+.brief dt{font-size:16px;color:var(--muted)}.brief dd{margin:0;font-size:clamp(16px,1.05vw,19px);font-weight:700;letter-spacing:-.02em}
+.brief h3{margin:0;font-size:16px}.brief ul+h3{margin-top:16px}.brief ul{display:grid;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.brief li{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;gap:0 12px;align-items:center;font-size:15px}
+.brief i{width:calc(100%*var(--v));min-width:3px;height:16px;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}.brief .us i{background:var(--accent)}
+.brief b{font-size:17px;text-align:end;white-space:nowrap}.brief .us b{color:var(--accent)}
+/* 상품 셋과 금액 */
+.h-buy ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;padding:0;list-style:none}
+.h-buy li{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-inline:clamp(20px,2.4vw,48px);border-inline-start:1px solid var(--line)}.h-buy li:first-child{padding-inline-start:0;border:0}
+.h-buy li a:not(.btn){display:block}.h-buy li a:hover h3{color:var(--accent)}
+.h-buy h3{margin:0;font-size:20px}.h-buy li p{margin:2px 0 0;font-size:16px}.h-buy li .was{font-size:15px;color:var(--muted)}
+.h-buy li b{display:block;margin-top:8px;font-size:clamp(28px,2vw,36px);line-height:1.2;letter-spacing:-.04em}.h-buy li b small{font-size:16px;font-weight:600;letter-spacing:0}
+.h-buy li .btn{height:44px;padding:0 20px;border-radius:12px;font-size:16px;font-weight:700}
 @media (max-width:760px){
-  .run{gap:12px;margin-top:4px}.run thead{display:none}.run :is(tbody,tfoot) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:4px 0;border-bottom:1px solid var(--line)}
-  .run :is(th,td){width:auto!important;padding:0!important;font-size:15px}.run .them{text-align:end}.run .them :is(i,small){display:none}
-  .run tr td.us{grid-row:2;background:none;font-size:14px}.run .of{grid-row:2;grid-column:2;font-size:14px;text-align:end}.run .of span{display:inline}
-  .run tfoot tr{border-bottom:0}.run tfoot :is(th,td){border:0}.run tfoot td.us{grid-column:1/-1;border-radius:0}.years ol{min-height:108px}.years p{margin-top:2px}.h-why .wrap>p{margin-top:8px;line-height:1.4}
+  .brief{grid-template-columns:minmax(0,1fr);margin-top:8px}.brief dl{gap:8px}.brief dl div{grid-template-columns:88px minmax(0,1fr);gap:0 10px;line-height:1.45}.brief dt{font-size:15px}.h-why .wrap>p{margin-top:10px}
+  .h-buy ul{grid-template-columns:minmax(0,1fr);margin-top:6px}.h-buy li{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 0;border:0}.h-buy li+li{border-top:1px solid var(--line)}
+  .h-buy li a:not(.btn){display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}.h-buy li :is(h3,p:not(.was)){grid-column:1/-1}.h-buy li p{margin:0;font-size:15px}.h-buy li .was{font-size:14px}.h-buy .h-end br{display:none}.h-buy .h-end .btn{display:none}.h-buy .h-end{gap:0;font-size:14px;line-height:1.45}.h-buy li b{margin-top:0;font-size:22px}.h-buy li .btn{flex:none;padding:0 16px}
 }
-/* 신청부터 오픈까지 */
-.h-steps h2{margin:0;font-size:clamp(22px,1.55vw,28px);line-height:1.3;letter-spacing:-.03em}
-.h-steps ol{display:grid;margin:10px 0 0;padding:0;list-style:none;counter-reset:n}
-.h-steps li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:baseline;gap:0 12px;padding:0 0 12px 38px;counter-increment:n}
-.h-steps li::before{content:counter(n);position:absolute;inset-inline-start:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700;line-height:26px;text-align:center}
-.h-steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:12px;top:28px;bottom:2px;width:2px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
-.h-steps li b{font-size:16px;line-height:26px}.h-steps li span{font-size:15px;line-height:1.45;color:var(--muted)}
-.h-last{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:6px}.h-last p{margin:0;font-size:16px}
-@media (max-width:1100px){.h-why .wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
 
 
 
-  .h-links h2{flex-basis:100%}.h-links a{font-size:15px}.h-steps li{grid-template-columns:112px minmax(0,1fr)}.mk-acts{width:100%}
+  .h-links h2{flex-basis:100%}.h-links a{font-size:15px}.mk-acts{width:100%}
 
 
-  .h-steps .btn{width:100%}
 
   .h-cost li a:not(.btn){grid-template-columns:minmax(0,1fr)}.h-cost li a>*{grid-column:1!important;grid-row:auto!important;justify-self:start!important;text-align:start}
 }
@@ -1146,15 +1127,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .mk-acts a:not(.btn){line-height:44px}
   .mk-tones label{width:44px;height:44px;margin:-6px;border:6px solid transparent;border-radius:16px;background-clip:padding-box;outline-offset:-3px}
   .h-why~#work .h-made .h-pic{height:120px}
-  .h-why~.h-tint .h-cost li{gap:10px}.h-why~.h-tint .h-cost li a:not(.btn){grid-template-columns:minmax(0,1fr) auto;padding:6px 0}
-  .h-why~.h-tint .h-cost li a>h3{grid-column:1!important;grid-row:1!important}
-  .h-why~.h-tint .h-cost li a>b{grid-column:2!important;grid-row:1!important;justify-self:end!important}
-  .h-why~.h-tint .h-cost li a>p{grid-column:1/-1!important;grid-row:2!important}
-  .h-why~.h-tint .h-cost li a>.was{grid-column:1/-1!important;grid-row:3!important}
   .h-why~.h-tint .h-end{display:grid;gap:8px;margin-top:8px}
-  .h-why~.h-tint .h-steps li{display:block;padding-block:2px 6px;line-height:22px}
-  .h-why~.h-tint .h-steps li :is(b,span){line-height:22px}.h-why~.h-tint .h-steps li b{margin-inline-end:8px}
-  .h-why~.h-tint .h-steps .btn{width:auto}
   footer{padding:20px 0}footer .cols{gap:4px}footer .cols>div{grid-column:1/-1}
   footer .about{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}footer .about p{margin:0}
   footer .cols>div:not(.about){position:relative;display:flex;flex-wrap:wrap;column-gap:14px;padding-inline-start:104px}
@@ -1162,25 +1135,19 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   footer .cols a{line-height:44px}footer .cols div>a:not(.brand){min-width:44px;padding:0}
   footer .rights{margin-top:8px}
 }
-@media (min-width:761px) and (max-width:900px){
-  .h-why~.h-tint .h-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
-}
 @media (max-width:760px){
   .h-top:has(+.h-why){padding-bottom:4px}.h-top:has(+.h-why) .h-pcs{aspect-ratio:2/1}
   .h-top:has(+.h-why) .h-say{padding:8px 20px 0}.h-top:has(+.h-why) .h-say h1{line-height:1.25}.h-top:has(+.h-why) .h-pts{margin:2px 0 8px}.h-top:has(+.h-why) .h-pts li{padding-block:0;line-height:1.25}.h-top:has(+.h-why) .h-go .btn{height:44px}
   .h-why,.h-why~.h-sec{padding-block:24px}.h-why~.h-sec .btn:not(.small){height:44px}
-  .h-why .wrap{gap:14px}
-  .h-why~.h-tint .h-cost li a:not(.btn){padding:4px 0}.h-why~.h-tint .h-cost li :is(h3,.was){line-height:1.35}.h-why~.h-tint .h-end{gap:6px;margin-top:4px}.h-why~.h-tint .h-end p{line-height:1.4}
+  .h-why~.h-tint .h-end{gap:6px;margin-top:4px}.h-why~.h-tint .h-end p{line-height:1.4}
 
   .h-why~#try .wrap{gap:8px}.h-why~#try .mk-top p{margin:2px 0 8px}.h-why~#try .mk-name{height:48px}
   .h-why~#try .mk-view{height:44vw}.h-why~#try .mk-ph{width:21vw}
   .h-why~#try legend{margin-bottom:6px}.h-why~#try .mk-kinds{gap:6px 10px}.h-why~#try .mk-kinds label>span:not(small){height:40px;margin-bottom:2px}
   .h-why~#try .mk-kinds .etc>span{height:58px;margin:0}
   .h-why~#try .mk-more{gap:8px 24px}.h-why~#try .mk-acts{gap:4px 12px}.h-why~#try .mk-acts .btn{width:auto;padding:0 14px}
-  .h-why~#work .h-made{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.h-why~#work .h-made a:first-child{grid-column:1/3}
-  .h-why~#work .h-made .h-pic{height:76px}.h-why~#work .h-made h3{margin-top:4px;font-size:15px}.h-why~#work .h-made p{font-size:14px;line-height:1.35}
-  .h-why~.h-tint .h-pair{gap:14px}
-  .h-why~.h-tint .h-steps li{padding:0 0 4px 32px;line-height:20px}.h-why~.h-tint .h-steps li :is(b,span){line-height:20px}.h-why~.h-tint .h-steps li::before{width:22px;height:22px;line-height:22px}.h-why~.h-tint .h-steps li:not(:last-child)::after{inset-inline-start:10px;top:23px;bottom:1px}
+  .h-why~#work .h-made{display:flex;gap:10px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}.h-why~#work .h-made a{flex:0 0 150px;scroll-snap-align:start}
+  .h-why~#work .h-made .h-pic{height:96px}.h-why~#work .h-made h3{margin-top:4px;font-size:15px}.h-why~#work .h-made p{font-size:14px;line-height:1.35}
   footer{padding:14px 0 12px}footer .cols{gap:0}footer .about p{line-height:1.4}footer .rights{margin-top:2px}
 }
 
