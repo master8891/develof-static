@@ -30,10 +30,10 @@
   qsa('[data-theme-picker] input').forEach(function (r) { r.addEventListener('change', function () { LS.set('theme', r.value); showTheme(); }); });
   showTheme();
 
-  // ── 언어 고르기 - 바깥을 누르거나 Esc 로 닫음 ──
+  // ── 언어 고르기와 계정 메뉴 - 바깥을 누르거나 Esc 로 닫음 ──
   if (qs('.util .lang')) {
-    document.addEventListener('click', function (e) { qsa('.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') qsa('.lang[open]').forEach(function (d) { d.open = false; d.firstElementChild.focus(); }); });
+    document.addEventListener('click', function (e) { qsa('.lang[open],.me[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') qsa('.lang[open],.me[open]').forEach(function (d) { d.open = false; d.firstElementChild.focus(); }); });
   }
 
   // ── DEVELOF Accounts SSO (Authorization Code + PKCE, 기존 Flutter 앱과 같은 흐름) ──

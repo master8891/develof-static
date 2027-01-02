@@ -125,6 +125,12 @@ body.signed .util .tools{height:44px}
 .tools .account,.tools .btn{position:relative}
 .tools .btn{flex-shrink:0}
 .tools .account::after,.tools .btn::after{content:"";position:absolute;inset:-7px -1px}
+/* 계정 메뉴 - 넓은 폭은 윗줄에 펼쳐 두고, 좁은 폭의 로그인 상태에서만 이름 단추로 접음 */
+.me{display:none;min-width:0}
+.me summary{display:flex;list-style:none;cursor:pointer}
+.me summary::-webkit-details-marker{display:none}
+.me i{flex-shrink:0;width:7px;height:7px;margin-inline-start:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.me-items{display:contents}
 /* 태블릿의 로그인 윗줄 - 메뉴 글자가 긴 언어도 --top 기준인 한 줄 유지, 자리가 모자라면 이름을 줄임 */
 @media (min-width:761px) and (max-width:980px){
   body.signed .util .wrap{column-gap:16px}
@@ -604,8 +610,8 @@ form.bare .btn:not(.big){justify-content:center;align-self:end;height:40px}
 form.bare.cancel{display:flex;gap:6px;padding:0}
 .filters{display:flex;gap:8px}.filters .field{margin:0}.filters .field:last-of-type{flex:1}.filters .chip{flex-shrink:0;align-self:center}
 
-/* 옆에서 여는 칸 */
-.sheet{width:min(760px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0 0 0 auto;padding:0;border:0;background:var(--surface);color:var(--ink);overflow:hidden;overflow-wrap:anywhere}
+/* 옆에서 여는 칸 - 폭 기준은 100%. 100vw 는 세로 스크롤바 폭까지 잡아 왼쪽이 잘림 */
+.sheet{width:min(760px,100%);max-width:100%;height:100vh;height:100dvh;max-height:none;margin:0 0 0 auto;padding:0;border:0;background:var(--surface);color:var(--ink);overflow:hidden;overflow-wrap:anywhere}
 .sheet[open]{display:flex;flex-direction:column}
 .sheet::backdrop{background:rgb(8 16 12/.6)}
 .sheet>header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -618,7 +624,7 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 .look-full{position:relative;overflow:hidden;flex:1;min-height:0;direction:ltr}
 .look-mini iframe,.look-full iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
 .look-mini iframe{pointer-events:none}
-.sheet.look-big{width:min(1240px,100vw)}
+.sheet.look-big{width:min(1240px,100%)}
 .inside{padding:0 16px 24px}
 .inside h3{margin:18px 0 4px;font-size:14px;color:var(--muted)}
 .inside .srow.item{flex-wrap:wrap}
@@ -670,7 +676,7 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
   .srow.item>.btn,.srow.item .actions .btn{height:40px}
   .srow.item small.dial a{display:inline-block;line-height:40px;margin-inline-end:10px}
   .subrow>div{flex-basis:100%}
-  .sheet{width:100vw}
+  .sheet{width:100%}
   .deck{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -695,7 +701,7 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 /* 좁은 폭 - 윗줄은 고르게 벌리고, 로고와 제작 의뢰 아래에 메뉴 한 줄 */
 @media (max-width:760px){
   :root{--top:137px}
-  :root:has(body.signed){--top:181px}
+  :root:has(body.signed){--top:145px}
   html:has(.top){scroll-padding-top:116px}
   .wrap{padding:0 20px}
   .util .wrap{justify-content:space-between;gap:0;min-height:36px}
@@ -703,7 +709,14 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
   .tools{margin:0;height:36px;gap:8px}
   .util .lang summary{width:44px;height:36px;justify-content:center}.util .lang span{display:none}
   .util .lang div{position:fixed;top:40px;inset-inline:20px;width:auto}
-  body.signed .util .tools{flex-basis:100%;justify-content:flex-end}
+  body.signed .util .wrap{position:relative;flex-wrap:nowrap;column-gap:6px}
+  body.signed .util .tools{gap:6px}
+  body.signed .me{display:block;min-width:44px}
+  .me summary{padding:0 8px}.me summary::before{margin-inline-end:6px}.me i{margin-inline-start:4px}
+  body.signed .me~.me-items{display:none}
+  body.signed .me[open]~.me-items{position:absolute;z-index:30;top:100%;inset-inline-end:20px;display:grid;gap:8px;width:220px;padding:8px;background:var(--bg);border-radius:14px;box-shadow:0 12px 36px rgb(20 50 38/.18)}
+  .tools .me-items>a{justify-content:center;height:44px;max-width:none}
+  .tools .me-items>a::after{content:none}
   .top .wrap{flex-wrap:wrap;justify-content:space-between;height:auto;padding-top:10px}
   .top .brand{line-height:42px}
   .top .btn{height:42px;padding:0 18px;font-size:15px}
