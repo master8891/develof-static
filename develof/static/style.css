@@ -670,7 +670,7 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 #board .srow.item{padding:10px 0;font-size:15px}
 #board .srow.item b{font-size:16px}
 #board :is(.srow.item,.shoprow) small{font-size:14px;line-height:1.5}
-.shoprow{display:grid;grid-template-columns:minmax(0,1fr) 60px 112px;grid-template-areas:"id id money" "person person money" "site state next";align-content:start;align-items:start;gap:2px 6px;padding:7px 8px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45;cursor:pointer}
+.shoprow{display:grid;grid-template-columns:minmax(0,1fr) 68px 100px;grid-template-areas:"id id money" "person person money" "site state next";align-content:start;align-items:start;gap:2px 6px;padding:7px 8px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45;cursor:pointer}
 .shoprow:hover{background:var(--bg2)}
 .shoprow .shop-id{grid-area:id}
 .shoprow .name{margin-inline-end:6px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:start;cursor:pointer}
@@ -679,12 +679,17 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 .shoprow :is(.money,.next){text-align:end;font-variant-numeric:tabular-nums}.shoprow .money{grid-area:money}.shoprow .next{grid-area:next}
 .shoprow .site a{display:block}
 .shoprow .person a{white-space:nowrap}
+/* 가게 줄 아래의 회원 상태 - 좁은 칸은 이름 아래 값, 넓은 칸은 이름 옆 값으로 줄마다 같은 자리 */
+.shoprow .shop-member{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:0 10px;margin-top:4px;font-size:14px}
+.shop-member i{display:block;color:var(--muted);font-style:normal}
 .shoprow.head{display:none}
 @container (min-width:560px){
-  .shoprow{grid-template-columns:minmax(0,1fr) 64px 132px 128px;grid-template-areas:"id state person money" "site site person next";column-gap:10px}
+  .shoprow{grid-template-columns:minmax(0,1fr) 72px 132px 128px;grid-template-areas:"id state person money" "site site person next";column-gap:10px}
+  .shoprow .shop-member{grid-template-columns:128px 196px minmax(0,1fr)}
+  .shop-member i{display:inline;margin-inline-end:6px}
 }
 @container (min-width:840px){
-  .shoprow{grid-template-columns:minmax(0,1.4fr) 68px minmax(0,1fr) 124px 136px 96px;grid-template-areas:"id state site person money next";align-items:center;column-gap:12px}
+  .shoprow{grid-template-columns:minmax(0,1.4fr) 72px minmax(0,1fr) 124px 136px 96px;grid-template-areas:"id state site person money next";align-items:center;column-gap:12px}
   .shoprow .biz{display:block}
   .shoprow.head{display:grid;color:var(--muted);font-size:14px;font-weight:600;cursor:default;background:none}
 }
@@ -710,6 +715,17 @@ form.bare.cancel{display:flex;gap:6px;padding:0}
 .deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px;margin-bottom:20px}
 .deck .wide{grid-column:1/-1}
 .deck .btn.big{margin-top:10px}
+
+/* 내 홈페이지 맨 위의 회원 상태. 좁은 폭은 이름과 값을 한 줄씩 */
+.mstate{margin-bottom:12px;padding:14px 18px}
+.mstate dl{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:8px 20px}
+.mstate dt{font-size:13px;color:var(--muted)}
+.mstate dd{font-size:17px;font-weight:700}
+@media (max-width:760px){
+  .mstate dl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .mstate dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .mstate dd{text-align:end;font-size:16px}
+}
 
 /* 날짜 띠, 한 줄 항목 아래 단추 줄 */
 .warn{margin-bottom:10px;padding:10px 12px;border:1px solid var(--late);border-radius:10px;color:var(--late);font-size:14px;font-weight:600}
