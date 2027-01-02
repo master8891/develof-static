@@ -515,7 +515,7 @@
   function stand(k) {
     all('[data-road]').forEach(function (e) {
       var here = e.dataset.road === k;
-      e.className = !here && k === 'pay' && e.dataset.road === 'apply' ? 'was' : '';
+      e.className = !here && k === 'pay' && e.dataset.road === 'apply' ? 'gk-past' : '';
       if (here) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current');
     });
   }
