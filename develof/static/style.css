@@ -1052,35 +1052,42 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .h-cost li b small{font-size:16px;font-weight:600;letter-spacing:0}
 .h-cost li+li{border-top:1px solid var(--line)}
 .h-cost h3{font-size:18px}
-.h-cost li p{grid-column:1;font-size:15px;color:var(--muted)}
+.h-cost li p{grid-column:1;font-size:15px;color:var(--muted)}.h-cost li a>p:not(.was){font-size:16px;color:var(--ink)}
 .h-cost li b{grid-column:2;grid-row:1;justify-self:end;line-height:1.3;font-size:23px;letter-spacing:-.03em;white-space:nowrap}
 .h-end{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:12px;font-size:15px;color:var(--muted)}
-/* 왼쪽은 만든 뒤 1년에 드는 돈의 막대, 오른쪽은 업체마다 점 하나로 센 비교 */
+/* 만든 뒤에 챙길 일. 왼쪽은 1년 내역, 오른쪽은 3년 합계 */
 .h-why{scroll-margin-top:90px}
-.h-why .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(40px,4.4vw,96px);align-items:start}
 .h-why h2{margin:0;font-size:clamp(22px,1.55vw,28px);line-height:1.3;letter-spacing:-.04em}.h-why h2 strong{font-weight:inherit;color:var(--accent)}
 .h-why h2 br{display:none}.h-why h2 strong::before{content:" "}
-.h-why :is(.run,.diff)>p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
-.run dl{display:grid;gap:8px;margin:14px 0 14px}.run dl>div{display:grid;grid-template-columns:176px minmax(0,1fr);gap:0 16px;align-items:center}
-.run dt{font-size:15px;font-weight:700;line-height:1.4}
-.run dt small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
-.run dd{display:flex;align-items:center;gap:2px;margin:0;min-height:40px}
-.run dd i{flex:none;width:calc((100% - 112px)*var(--v));height:26px;background:var(--c,var(--accent))}
-.run dd i:first-child{border-start-start-radius:6px;border-end-start-radius:6px}.run dd i:last-of-type{border-start-end-radius:6px;border-end-end-radius:6px}
-.run dd b{margin-inline-start:10px;font-size:clamp(19px,1.3vw,23px);letter-spacing:-.03em;white-space:nowrap}
-.run .us :is(dt,dd b){color:var(--accent)}.run dd b:first-child{margin:0;font-size:clamp(26px,1.8vw,32px);line-height:40px}
-.run [data-c]{--c:color-mix(in srgb,var(--ink) 72%,var(--bg))}.run [data-c=server]{--c:color-mix(in srgb,var(--ink) 48%,var(--bg))}.run [data-c=talk]{--c:#D9A400}.run [data-c=domain]{--c:color-mix(in srgb,var(--ink) 28%,var(--bg))}
-.run ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:0;padding:0;list-style:none}
-.run li{padding-top:6px;border-top:3px solid var(--c)}
-.run li :is(span,b,small){display:block;line-height:1.45}.run li span{font-size:14px;font-weight:600}.run li b{font-size:16px;letter-spacing:-.02em}.run li small{font-size:13px;color:var(--muted)}
-.diff table{width:100%;margin-top:10px;border-collapse:collapse;line-height:1.4}
-.diff :is(th,td){padding:5px 0;text-align:start;font-weight:600;font-size:15px}
-.diff thead :is(th,td){padding:4px 0;font-size:14px;color:var(--muted);white-space:nowrap}
-.diff thead th:last-child{font-size:15px;font-weight:700;color:var(--accent)}
-.diff td:nth-child(2){white-space:nowrap}.diff td:nth-child(2) b{font-size:15px}
-.diff tbody td:last-child{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
-.diff td span{display:inline-flex;gap:4px;width:162px}
-.diff td i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 35%,var(--bg))}.diff td .on{background:var(--ink);box-shadow:none}
+.h-why .wrap>p{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.run{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px clamp(36px,3.6vw,76px);margin-top:12px}
+.run table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.35}
+.run :is(th,td){padding:9px 0;text-align:start;font-size:16px;font-weight:600}
+.run thead :is(th,td){font-size:14px;color:var(--muted);white-space:nowrap}
+.run tbody th{width:22%;font-weight:700}
+.run .them{width:34%}.run .them i{display:inline-block;width:calc(38%*var(--v));min-width:3px;height:14px;margin-inline-end:10px;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,var(--bg));vertical-align:-1px}
+.run .them b{font-weight:700}.run .them small{margin-inline-start:8px;font-size:14px;font-weight:500;color:var(--muted)}
+.run .of{width:15%;font-weight:500;color:var(--muted)}.run .of span{display:none}
+.run td.us,.run thead th:last-child{padding-inline:20px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.run thead th:last-child{font-size:16px;border-radius:12px 12px 0 0}.run tfoot td.us{border-radius:0 0 12px 12px}
+.run tfoot :is(th,td){border-top:2px solid var(--ink);font-weight:800}.run tfoot td.us{border-color:var(--accent)}
+.run tfoot b{font-size:clamp(20px,1.45vw,26px);font-weight:800;letter-spacing:-.03em}.run tfoot small{margin-inline-start:10px;font-size:14px;font-weight:600}
+.years{display:flex;flex-direction:column}
+.years h3{font-size:clamp(18px,1.2vw,21px);letter-spacing:-.03em}
+.years p{display:flex;gap:16px;margin:6px 0 0;font-size:14px;color:var(--muted)}.years p span::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}.years p .us::before{background:var(--accent)}
+.years ol{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;min-height:200px;margin:0;padding:0;list-style:none}
+.years li{display:flex;flex-direction:column;text-align:center;font-size:15px;font-weight:700}
+.years li div{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end;margin-bottom:6px;padding-top:28px;border-bottom:1px solid var(--ink)}
+.years i{position:relative;display:block;height:calc(100%*var(--v));border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--ink) 45%,var(--bg));font-style:normal}
+.years i.us{background:var(--accent)}
+.years i b{position:absolute;inset:auto -14px 100%;padding-bottom:4px;font-size:14px;line-height:1.3;letter-spacing:-.03em;white-space:nowrap}.years i.us b{color:var(--accent);font-size:16px}
+@media (max-width:1100px){.run{grid-template-columns:minmax(0,1fr)}.years ol{min-height:150px}}
+@media (max-width:760px){
+  .run{gap:12px;margin-top:4px}.run thead{display:none}.run :is(tbody,tfoot) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:4px 0;border-bottom:1px solid var(--line)}
+  .run :is(th,td){width:auto!important;padding:0!important;font-size:15px}.run .them{text-align:end}.run .them :is(i,small){display:none}
+  .run tr td.us{grid-row:2;background:none;font-size:14px}.run .of{grid-row:2;grid-column:2;font-size:14px;text-align:end}.run .of span{display:inline}
+  .run tfoot tr{border-bottom:0}.run tfoot :is(th,td){border:0}.run tfoot td.us{grid-column:1/-1;border-radius:0}.years ol{min-height:108px}.years p{margin-top:2px}.h-why .wrap>p{margin-top:8px;line-height:1.4}
+}
 /* 신청부터 오픈까지 */
 .h-steps h2{margin:0;font-size:clamp(22px,1.55vw,28px);line-height:1.3;letter-spacing:-.03em}
 .h-steps ol{display:grid;margin:10px 0 0;padding:0;list-style:none;counter-reset:n}
@@ -1089,21 +1096,17 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .h-steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:12px;top:28px;bottom:2px;width:2px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
 .h-steps li b{font-size:16px;line-height:26px}.h-steps li span{font-size:15px;line-height:1.45;color:var(--muted)}
 .h-last{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:6px}.h-last p{margin:0;font-size:16px}
-.soon{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:18px;border-top:1px solid var(--line)}
-.soon h3{font-size:16px}.soon ul{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
-.soon li{padding:4px 12px;border-radius:8px;background:var(--bg);font-size:15px}
-@media (min-width:1101px) and (max-width:1360px){.diff td span{gap:2px;width:128px}.diff td i{width:9px;height:9px}}
 @media (max-width:1100px){.h-why .wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
-  .run dd i{width:calc((100% - 112px)*var(--v));height:36px}.run dd,.run dd b:first-child{min-height:36px;line-height:40px}.run dd b{margin-inline-start:8px;font-size:22px}
-  .run dl>div{grid-template-columns:minmax(0,1fr)}.run dt small{display:inline;margin-inline-start:8px}
-  .run ul{gap:12px 10px}.run li small{display:none}
+
+
+
   .h-links h2{flex-basis:100%}.h-links a{font-size:15px}.h-steps li{grid-template-columns:112px minmax(0,1fr)}.mk-acts{width:100%}
-  .diff td span{gap:3px;width:100px}.diff td i{width:6px;height:11px;border-radius:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,var(--bg))}
-  .diff thead th:nth-child(2){white-space:normal}.diff :is(th,td){padding-inline-end:8px}.diff tr>:last-child{padding-inline-end:0}
+
+
   .h-steps .btn{width:100%}
-  .diff thead th{text-wrap:balance}
-  .h-cost li a:not(.btn){grid-template-columns:minmax(0,1fr)}.h-cost li a>*{grid-column:1!important;grid-row:auto!important;justify-self:start!important;text-align:start}.h-cost li p{display:none}
+
+  .h-cost li a:not(.btn){grid-template-columns:minmax(0,1fr)}.h-cost li a>*{grid-column:1!important;grid-row:auto!important;justify-self:start!important;text-align:start}
 }
 .gv-auto{display:flex;flex-direction:column;gap:16px;min-width:0}
 @media (min-width:761px){.gv-auto .vs :is(th,td){padding:9px 14px}.gv-auto .vs th:first-child{padding-inline-start:0}.gv-auto .vs td:nth-child(3){padding-inline-start:42px;font-size:17px}.gv-auto .vs td:nth-child(3)::before{inset-inline-start:16px;top:15px}.gv-auto .vs thead th{font-size:16px}}
@@ -1128,7 +1131,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-say{align-self:stretch;padding:18px 20px 20px}
   .h-say h1{font-size:27px}.h-pts{margin:4px 0 10px}.h-pts ul{display:grid}.h-pts li{padding-block:1px;line-height:1.35}.h-pts li::before{inset-block:3px}
   .h-go{display:grid;grid-template-columns:auto 1fr;gap:8px}.h-go .btn{width:100%;justify-content:center;padding:0 16px;font-size:16px}
-  
+
   .h-made{gap:18px 12px}
   .h-made .h-pic{height:112px}
   .h-made a:first-child .h-pic{height:200px}
@@ -1139,7 +1142,7 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
 .h-cost .h-head{margin-bottom:6px}
 /* 태블릿과 휴대폰의 첫 화면 길이 - 내용은 그대로, 여백과 사진 높이와 단 배치만. .h-why 가 붙은 규칙은 첫 화면 전용 */
 @media (max-width:900px){
-  .h-why :is(.run,.diff)>p,.run li small,.mk-kinds small{font-size:14px}.diff :is(th,td){padding-block:3px}
+  .mk-kinds small{font-size:14px}
   .mk-acts a:not(.btn){line-height:44px}
   .mk-tones label{width:44px;height:44px;margin:-6px;border:6px solid transparent;border-radius:16px;background-clip:padding-box;outline-offset:-3px}
   .h-why~#work .h-made .h-pic{height:120px}
@@ -1166,9 +1169,9 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-top:has(+.h-why){padding-bottom:4px}.h-top:has(+.h-why) .h-pcs{aspect-ratio:2/1}
   .h-top:has(+.h-why) .h-say{padding:8px 20px 0}.h-top:has(+.h-why) .h-say h1{line-height:1.25}.h-top:has(+.h-why) .h-pts{margin:2px 0 8px}.h-top:has(+.h-why) .h-pts li{padding-block:0;line-height:1.25}.h-top:has(+.h-why) .h-go .btn{height:44px}
   .h-why,.h-why~.h-sec{padding-block:24px}.h-why~.h-sec .btn:not(.small){height:44px}
-  .h-why .wrap{gap:14px}.diff :is(th,td){padding-block:1px}.h-why .diff table{margin-top:6px;line-height:1.3}.h-why :is(.run,.diff)>p{margin-top:6px;line-height:1.4}
-  .h-why~.h-tint .h-cost li a:not(.btn){padding:4px 0}.h-why~.h-tint .h-cost li :is(h3,.was){line-height:1.35}.h-why~.h-tint .h-end{gap:6px;margin-top:4px}.h-why~.h-tint .h-end p{line-height:1.4}.run dl{gap:4px;margin-block:6px 8px}.run dl>div:nth-child(2){grid-template-columns:minmax(0,1fr) auto}
-  .run dd i{height:24px}.run dd,.run dd b:first-child{min-height:26px;line-height:28px}.h-why .run li :is(span,b){line-height:1.3}
+  .h-why .wrap{gap:14px}
+  .h-why~.h-tint .h-cost li a:not(.btn){padding:4px 0}.h-why~.h-tint .h-cost li :is(h3,.was){line-height:1.35}.h-why~.h-tint .h-end{gap:6px;margin-top:4px}.h-why~.h-tint .h-end p{line-height:1.4}
+
   .h-why~#try .wrap{gap:8px}.h-why~#try .mk-top p{margin:2px 0 8px}.h-why~#try .mk-name{height:48px}
   .h-why~#try .mk-view{height:44vw}.h-why~#try .mk-ph{width:21vw}
   .h-why~#try legend{margin-bottom:6px}.h-why~#try .mk-kinds{gap:6px 10px}.h-why~#try .mk-kinds label>span:not(small){height:40px;margin-bottom:2px}
@@ -1178,7 +1181,6 @@ html:is([lang=ar],[lang=ur],[lang=hi],[lang=bn]) .care *{letter-spacing:0}
   .h-why~#work .h-made .h-pic{height:76px}.h-why~#work .h-made h3{margin-top:4px;font-size:15px}.h-why~#work .h-made p{font-size:14px;line-height:1.35}
   .h-why~.h-tint .h-pair{gap:14px}
   .h-why~.h-tint .h-steps li{padding:0 0 4px 32px;line-height:20px}.h-why~.h-tint .h-steps li :is(b,span){line-height:20px}.h-why~.h-tint .h-steps li::before{width:22px;height:22px;line-height:22px}.h-why~.h-tint .h-steps li:not(:last-child)::after{inset-inline-start:10px;top:23px;bottom:1px}
-  .h-why~.h-tint .soon{padding-top:8px;gap:4px 6px}.h-why~.h-tint .soon ul{display:contents}.h-why~.h-tint .soon li{padding:2px 8px;font-size:14px}
   footer{padding:14px 0 12px}footer .cols{gap:0}footer .about p{line-height:1.4}footer .rights{margin-top:2px}
 }
 
