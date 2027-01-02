@@ -773,6 +773,8 @@ section.h-ask{padding:var(--sec) 0}
 .h-ask .field :is(input,select){height:54px;padding:0 16px;border-color:var(--muted);border-radius:12px}
 .h-ask .field textarea{min-height:140px;padding:14px 16px;border-color:var(--muted);border-radius:12px}
 .h-ask .msg{margin:0}
+/* 한국어 안내 문구는 두 칸 폭 사용. 절반 칸에서는 끝 낱말만 다음 줄로 넘어감 */
+[lang=ko] .h-ask .msg{grid-column:1/-1}
 .h-ask form .btn{height:56px}
 .h-ask aside .note{font-size:15px}
 .h-pick{min-width:0;border:0}
