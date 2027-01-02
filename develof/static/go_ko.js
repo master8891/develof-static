@@ -584,7 +584,7 @@
     all('[data-down]').forEach(function (e) { e.hidden = sale !== 'down'; });
     all('[data-retry]').forEach(function (e) { e.hidden = sale !== 'down'; });
     one('[data-seller]').hidden = !open;
-    if (open) ['company', 'owner', 'biz_no', 'mail_order_no', 'address', 'contact'].forEach(function (k) { set('[data-s="' + k + '"]', seller[k]); });
+    if (open) ['company', 'owner', 'biz_no', 'mail_order_no', 'address', 'contact'].forEach(function (k) { set('[data-s="' + k + '"]', seller[k]); var row = one('[data-s="' + k + '"]').parentNode; if (row) row.hidden = !seller[k]; });
     all('[data-buy]').forEach(function (e) { e.hidden = !buy; });
     checkOwner(p, buy);
     bizNow();

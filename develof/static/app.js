@@ -159,7 +159,7 @@
   if (seller) fetch('/api/offers').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.open || !d.seller) return;
     var names = seller.dataset.labels.split('|');
-    seller.textContent = ['company', 'owner', 'biz_no', 'mail_order_no', 'address', 'contact'].map(function (k, i) { return names[i] + ' ' + d.seller[k]; }).join(', ');
+    seller.textContent = ['company', 'owner', 'biz_no', 'mail_order_no', 'address', 'contact'].map(function (k, i) { return d.seller[k] ? names[i] + ' ' + d.seller[k] : ''; }).filter(Boolean).join(', ');
     seller.hidden = false;
   }).catch(function () {});
 
