@@ -382,7 +382,8 @@
     try { ref = new URL(document.referrer); } catch (e) {}
     var campaign = (q.get('ad') || q.get('utm_campaign') || ad || '').replace(/_/g, '-').slice(0, 40);
     if (!/^[A-Za-z0-9-]+$/.test(campaign)) campaign = '';
-    var source = campaign || /^(cpc|paid|ad)/i.test(q.get('utm_medium') || '') ? 'ad'
+    // 네이버와 구글 광고의 자동 추적값은 있는지만 확인, 값은 저장과 전송 제외
+    var source = campaign || /^(cpc|paid|ad)/i.test(q.get('utm_medium') || '') || q.has('n_media') || q.has('n_ad') || q.has('gclid') ? 'ad'
       : !ref ? ''
       : ref.host === location.host ? (/^\/(?:[a-z]{2}\/)?space\//.test(ref.pathname) ? 'sample3d' : '')
       : /(^|\.)(google|naver|daum|bing)\./.test(ref.host) ? 'search' : 'referral';
@@ -1052,6 +1053,8 @@
       way = w; say('', ''); bill(false); keep(); draw();
     });
   });
+  // 좁은 화면의 '연락처 남기기' - 바로 구매 주소로 온 경우에도 신청으로. 이동은 링크의 #info
+  one('[data-quick]').addEventListener('click', function () { way = 'apply'; say('', ''); bill(false); keep(); draw(); });
   all('[data-retry]').forEach(function (b) { b.addEventListener('click', load); });
   one('[data-find]').addEventListener('click', find);
   one('[data-copy]').addEventListener('click', function () {

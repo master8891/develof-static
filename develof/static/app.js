@@ -140,7 +140,8 @@
       var q = new URLSearchParams(location.search), ref = from ? new URL(from) : null;
       var campaign = (q.get('ad') || q.get('utm_campaign') || LS.get('dv_ad') || '').replace(/_/g, '-').slice(0, 40);
       if (!/^[A-Za-z0-9-]+$/.test(campaign)) campaign = '';
-      var source = campaign || /^(cpc|paid|ad)/i.test(q.get('utm_medium') || '') ? 'ad'
+      // 네이버와 구글 광고의 자동 추적값은 있는지만 확인, 값은 저장과 전송 제외
+      var source = campaign || /^(cpc|paid|ad)/i.test(q.get('utm_medium') || '') || q.has('n_media') || q.has('n_ad') || q.has('gclid') ? 'ad'
         : !ref || ref.origin === ACCOUNTS ? ''
         : ref.host === location.host ? (/^\/(?:[a-z]{2}\/)?space\//.test(ref.pathname) ? 'sample3d' : '')
         : /(^|\.)(google|naver|daum|bing)\./.test(ref.host) ? 'search' : 'referral';
